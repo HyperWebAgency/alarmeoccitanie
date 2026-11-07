@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { publishedRealisations, realisationHref } from "@/lib/realisations";
+import { publishedRealisations, realisationHref, realisationsHref } from "@/lib/realisations";
 
 // Add every new indexable page here (services, villes…).
 const pages: { path: string; priority: number }[] = [
@@ -9,6 +9,7 @@ const pages: { path: string; priority: number }[] = [
   { path: "/mentions-legales", priority: 0.3 },
   { path: "/politique-confidentialite", priority: 0.3 },
   { path: "/conditions-generales", priority: 0.3 },
+  { path: realisationsHref, priority: 0.7 },
   ...publishedRealisations.map((r) => ({ path: realisationHref(r.slug), priority: 0.6 })),
 ];
 

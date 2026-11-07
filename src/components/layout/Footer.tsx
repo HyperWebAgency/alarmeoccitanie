@@ -14,7 +14,7 @@ function serviceHref(match: string) {
 const navColumns = [
   [
     { href: "/", label: "Accueil" },
-    { href: "/#realisations", label: "Réalisations" },
+    { href: "/realisations", label: "Réalisations" },
     { href: serviceHref("videosurveillance"), label: "Vidéosurveillance" },
     { href: serviceHref("interphone"), label: "Interphone" },
     { href: serviceHref("alarme"), label: "Alarme" },

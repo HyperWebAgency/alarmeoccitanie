@@ -9,6 +9,7 @@ export const livePaths = new Set([
   "/",
   "/#devis",
   "/#realisations",
+  "/realisations",
   "/contact",
   "/mentions-legales",
   "/politique-confidentialite",
@@ -68,6 +69,6 @@ export const offerLinks: { href: string; label: string; icon: NavIcon }[] = [
 
 export const mainLinks = [
   { href: "/#expertise", label: "Expertise" },
-  { href: "/#realisations", label: "Réalisations" },
+  { href: "/realisations", label: "Réalisations" },
   { href: "/contact", label: "Contact" },
 ] as const;

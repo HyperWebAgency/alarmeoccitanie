@@ -10,7 +10,7 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema } from "@/lib/schema";
 import { quoteHref } from "@/lib/navigation";
-import { publishedRealisations, realisationHref } from "@/lib/realisations";
+import { publishedRealisations, realisationHref, realisationsHref } from "@/lib/realisations";
 import { site } from "@/lib/site";
 
 // One page per client project (template). Content lives in src/lib/realisations.ts.
@@ -55,7 +55,7 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
         <Breadcrumb
           items={[
             { label: "Accueil", href: "/" },
-            { label: "Réalisations", href: "/#realisations" },
+            { label: "Réalisations", href: realisationsHref },
             { label: project.city },
           ]}
           className="mt-3 [&_ol]:justify-center"

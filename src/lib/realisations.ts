@@ -490,6 +490,8 @@ const allRealisations: Realisation[] = [
 
 export const realisations = allRealisations.filter((r) => !r.hidden);
 
+// Page listing every project (linked from the menu, the footer and each project's breadcrumb).
+export const realisationsHref = "/realisations";
 export const realisationHref = (slug: string) => `/realisations/${slug}`;
 
 // Projects that have their own page.
