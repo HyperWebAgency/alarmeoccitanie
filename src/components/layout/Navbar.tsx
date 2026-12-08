@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { isLive, mainLinks, offerLinks, quoteHref, serviceLinks, type NavIcon } from "@/lib/navigation";
 import { MobileMenu } from "./MobileMenu";
+import { NavbarSurface } from "./NavbarSurface";
 
 function PhoneIcon({ className = "" }: { className?: string }) {
   return (
@@ -37,22 +38,26 @@ export function Navbar() {
   return (
     <>
       {/* Desktop logo: absolute, not fixed, so it scrolls away with the top of the page. */}
-      <Link href="/" className="absolute top-5 left-12 z-[1060] hidden lg:flex">
+      <Link href="/" className="absolute top-5 left-12 z-[1060] hidden lg:flex animate-nav-fade-in-down motion-reduce:animate-none">
         <Image
           src="/images/logo/alarme-occitanie-logo-blanc.png"
           alt={`${site.name} - Alarme et vidéosurveillance Montpellier`}
           width={800}
           height={276}
           loading="eager"
-          sizes="190px"
-          className="h-[62px] w-auto"
+          sizes="(min-width: 1537px) 12.5vw, 190px"
+          className="h-[3.875rem] w-auto"
         />
       </Link>
 
+      {/* Over white sections a thin gold line fades in (bottom edge of the mobile bar, outline of the desktop
+          pill) so the navbar stays visible; NavbarSurface sets data-on-light. */}
       <nav
+        id="site-nav"
         aria-label="Navigation principale"
-        className="fixed inset-x-0 top-0 z-[1050] flex items-center justify-between bg-white/95 px-6 py-2.5 lg:justify-end lg:bg-transparent lg:px-12 lg:py-5"
+        className="group/nav fixed inset-x-0 top-0 z-[1050] animate-nav-fade-in-down motion-reduce:animate-none flex items-center justify-between border-b border-transparent bg-white/95 px-6 py-2.5 transition-[border-color] duration-500 data-on-light:border-gold/60 lg:justify-end lg:border-b-0 lg:bg-transparent lg:px-12 lg:py-5"
       >
+        <NavbarSurface navId="site-nav" probeId="site-nav-pill" />
         {/* Mobile logo (dark, on the white top bar). */}
         <Link href="/" className="relative z-10 flex lg:hidden">
           <Image
@@ -61,12 +66,15 @@ export function Navbar() {
             width={800}
             height={276}
             loading="eager"
-            sizes="110px"
+            sizes="(min-width: 1537px) 7.2vw, 110px"
             className="h-9 w-auto"
           />
         </Link>
 
-        <div className="relative z-10 flex items-center lg:gap-6 lg:rounded-full lg:bg-white/95 lg:px-8 lg:py-2.5 lg:shadow-[0_2px_15px_rgba(0,0,0,0.08)] lg:backdrop-blur-[10px] xl:gap-8">
+        <div
+          id="site-nav-pill"
+          className="relative z-10 flex items-center lg:gap-6 lg:rounded-full lg:border lg:border-transparent lg:bg-white/95 lg:px-8 lg:py-2.5 lg:shadow-[0_0.125rem_0.9375rem_rgba(0,0,0,0.08)] lg:backdrop-blur-[0.625rem] lg:transition-[border-color] lg:duration-500 lg:group-data-on-light/nav:border-gold/70 xl:gap-8"
+        >
           {/* Services mega menu — opens on hover and on keyboard focus. The trigger spans the pill's full
               height and the panel hangs from the pill (not the button), so the hover never breaks. */}
           {liveServices.length > 0 && (
@@ -137,7 +145,7 @@ export function Navbar() {
           <div aria-hidden="true" className="hidden h-5 w-px bg-navy/15 lg:block" />
 
           <a href={site.phone.href} className="group hidden items-center gap-1.5 whitespace-nowrap text-navy lg:flex">
-            <PhoneIcon className="size-[18px] text-gold" />
+            <PhoneIcon className="size-[1.125rem] text-gold" />
             <span className="sr-only xl:not-sr-only xl:flex xl:flex-col xl:leading-[1.15]">
               <span className="text-[0.85rem] font-semibold transition-colors group-hover:text-gold-dark">
                 {site.phone.display}
@@ -148,7 +156,7 @@ export function Navbar() {
 
           <Link
             href={quoteHref}
-            className="mr-10 rounded-full bg-gold px-4 py-2 text-[0.8rem] font-semibold whitespace-nowrap text-navy transition-all duration-300 max-[381px]:px-3 max-[381px]:py-1.5 max-[381px]:text-[0.65rem] lg:mr-0 lg:px-7 lg:py-3 lg:text-[0.9rem] lg:hover:-translate-y-0.5 lg:hover:bg-gold-light lg:hover:shadow-[0_4px_15px_rgba(200,153,47,0.4)]"
+            className="mr-10 rounded-full bg-gold px-4 py-2 text-[0.8rem] font-semibold whitespace-nowrap text-navy transition-all duration-300 max-[381px]:px-3 max-[381px]:py-1.5 max-[381px]:text-[0.65rem] lg:mr-0 lg:px-7 lg:py-3 lg:text-[0.9rem] lg:hover:-translate-y-0.5 lg:hover:bg-gold-light"
           >
             Obtenir mon devis
           </Link>

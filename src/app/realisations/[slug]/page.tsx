@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/realisations/[slu
   });
 }
 
-const label = "text-[0.75rem] font-semibold tracking-[1.5px] text-[#888] uppercase";
+const label = "text-[0.75rem] font-semibold tracking-[0.09375rem] text-[#888] uppercase";
 const h2 = "mb-4 border-l-4 border-gold pl-[0.85rem] text-[1.25rem] leading-[1.3] font-bold text-[#1a1a1a]";
 
 export default async function RealisationPage({ params }: PageProps<"/realisations/[slug]">) {
@@ -45,11 +45,8 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
     <main className="leading-[1.65] text-[#333]">
       <DarkLogoOverlay />
 
-      <section className="border-b border-[#eee] px-[1.2rem] pt-[5.5rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-28 min-[769px]:pb-8">
-        <span className="mb-[0.6rem] inline-block text-[0.75rem] font-semibold tracking-[3px] text-gold-dark uppercase">
-          Réalisation
-        </span>
-        <h1 className="mx-auto max-w-[900px] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem] min-[1600px]:max-w-[1050px]">
+      <section className="border-b border-[#eee] px-[1.2rem] pt-[7rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-[8.5rem] min-[769px]:pb-8">
+        <h1 className="mx-auto max-w-[56.25rem] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem]">
           {project.title}
         </h1>
         <Breadcrumb
@@ -62,13 +59,13 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
         />
       </section>
 
-      <div className="mx-auto max-w-[1100px] px-[1.3rem] pt-8 pb-16 min-[769px]:px-8 min-[769px]:pt-10 min-[1600px]:max-w-[1250px] min-[2200px]:max-w-[1350px]">
+      <div className="mx-auto max-w-[68.75rem] px-[1.3rem] pt-8 pb-16 min-[769px]:px-8 min-[769px]:pt-10">
         {/* The photos are the heart of the page. */}
         <ProjectGallery photos={photos} />
 
         {/* Past 1600px the extra room goes to the aside (facts + brand logos, not body text):
             the text column's fraction shrinks so its line length stays roughly the same. */}
-        <div className="mt-10 grid gap-10 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[900px]:gap-14 min-[1600px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] min-[1600px]:gap-16">
+        <div className="mt-10 grid gap-10 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[900px]:gap-14">
           <div>
             <p className="text-[1.05rem] text-[#555]">{page.intro}</p>
 
@@ -85,7 +82,7 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
             </ul>
           </div>
 
-          <aside className="self-start rounded-[18px] bg-[#f8f9fa] p-6 min-[1600px]:p-8">
+          <aside className="self-start rounded-[1.125rem] bg-[#f8f9fa] p-6">
             {/* Project facts. */}
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-[0.95rem] max-[480px]:grid-cols-1">
               <div>
@@ -117,15 +114,16 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
               {page.brands.map((brand) => (
                 <li
                   key={brand.name}
-                  className="flex h-14 min-w-[120px] items-center justify-center rounded-xl border-[1.5px] border-[#e2e2e2] bg-white px-5 min-[1600px]:h-16 min-[1600px]:min-w-[135px]"
+                  className="flex h-14 min-w-[7.5rem] items-center justify-center rounded-xl border-[1.5px] border-[#e2e2e2] bg-white px-5"
                 >
                   {brand.logo ? (
                     <Image
                       src={brand.logo.src}
                       alt={brand.name}
                       width={brand.logo.width}
+                      sizes={`(min-width: 1537px) ${(brand.logo.width / 15.36).toFixed(2)}vw, ${brand.logo.width}px`}
                       height={brand.logo.height}
-                      className="h-6 w-auto max-w-[110px] object-contain"
+                      className="h-6 w-auto max-w-[6.875rem] object-contain"
                     />
                   ) : (
                     <span className="font-poppins text-[1.05rem] font-bold tracking-[0.5px] text-[#1a1a1a]">{brand.name}</span>
@@ -136,9 +134,34 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
           </aside>
         </div>
 
+        {/* The products used on this job (manufacturer pictures), when the project lists them. No tile behind the
+            pictures (user, 2026-12-08): they sit straight on the page. */}
+        {page.products && page.products.length > 0 && (
+          <section className="mt-14">
+            <h2 className={h2}>Le matériel installé</h2>
+            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 min-[640px]:grid-cols-3 min-[1000px]:grid-cols-4">
+              {page.products.map((product) => (
+                <li key={product.name}>
+                  <div className="flex aspect-square items-center justify-center p-3">
+                    <Image
+                      src={product.image.src}
+                      alt={product.image.alt}
+                      width={product.image.width}
+                      height={product.image.height}
+                      sizes="(min-width: 1537px) 16vw, (min-width: 1000px) 250px, (min-width: 640px) 30vw, 45vw"
+                      className="size-full object-contain"
+                    />
+                  </div>
+                  <p className="mt-3 text-[0.95rem] leading-[1.35] font-semibold text-[#1a1a1a]">{product.name}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Questions about this project. */}
         {page.faq && page.faq.length > 0 && (
-          <section className="mt-14 max-w-[820px]">
+          <section className="mt-14 max-w-[51.25rem]">
             <JsonLd data={faqSchema(page.faq)} />
             <h2 className={h2}>Questions sur ce projet</h2>
             <FaqAccordion items={page.faq} />
@@ -146,17 +169,17 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
         )}
 
         {/* Call to action. */}
-        <section className="mt-14 rounded-[18px] bg-navy px-6 py-10 text-center text-white min-[769px]:px-12">
+        <section data-nav-dark className="mt-14 rounded-[1.125rem] bg-navy px-6 py-10 text-center text-white min-[769px]:px-12">
           <h2 className="font-poppins text-[1.5rem] leading-[1.25] font-bold min-[769px]:text-[1.8rem]">
             Vous avez un projet similaire ?
           </h2>
-          <p className="mx-auto mt-3 max-w-[560px] text-white/80">
+          <p className="mx-auto mt-3 max-w-[35rem] text-white/80">
             Alarme, vidéosurveillance, interphone : nous étudions votre besoin et vous envoyons un devis gratuit.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
               href={quoteHref}
-              className="rounded-full bg-gold px-7 py-3 font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-[0_4px_15px_rgba(200,153,47,0.4)]"
+              className="rounded-full bg-gold px-7 py-3 font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
             >
               Obtenir mon devis
             </Link>

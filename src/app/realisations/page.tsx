@@ -20,14 +20,11 @@ export default function RealisationsPage() {
     <main className="leading-[1.65] text-[#333]">
       <DarkLogoOverlay />
 
-      <section className="border-b border-[#eee] px-[1.2rem] pt-[5.5rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-28 min-[769px]:pb-8">
-        <span className="mb-[0.6rem] inline-block text-[0.75rem] font-semibold tracking-[3px] text-gold-dark uppercase">
-          Travaux
-        </span>
-        <h1 className="mx-auto max-w-[900px] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem]">
+      <section className="border-b border-[#eee] px-[1.2rem] pt-[7rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-[8.5rem] min-[769px]:pb-8">
+        <h1 className="mx-auto max-w-[56.25rem] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem]">
           Nos réalisations en alarme et vidéosurveillance
         </h1>
-        <p className="mx-auto mt-3 max-w-[640px] text-[1.02rem] text-[#555]">
+        <p className="mx-auto mt-3 max-w-[40rem] text-[1.02rem] text-[#555]">
           Les installations d&apos;alarme et de vidéosurveillance que nous avons réalisées pour des particuliers et des
           professionnels, à Montpellier, dans l&apos;Hérault et dans le Gard. Chaque projet présente le besoin du
           client, notre intervention et les photos du chantier.
@@ -40,13 +37,13 @@ export default function RealisationsPage() {
 
       <div className="px-8 pt-12 pb-16 max-[640px]:px-[1.2rem] max-[640px]:pt-8">
         {/* Same grid as the homepage section. */}
-        <div className="mx-auto grid max-w-[1200px] grid-cols-3 gap-8 max-[968px]:grid-cols-2 max-[640px]:grid-cols-1 max-[640px]:gap-6 min-[1600px]:max-w-[1500px] min-[1600px]:gap-10 min-[2200px]:max-w-[1680px]">
+        <div className="mx-auto grid max-w-[75rem] grid-cols-3 gap-8 max-[968px]:grid-cols-2 max-[640px]:grid-cols-1 max-[640px]:gap-6">
           {realisations.map((project) => (
             <RealisationCard key={project.slug} project={project} heading="h2" />
           ))}
         </div>
 
-        <div className="mx-auto mt-14 max-w-[1100px] min-[1600px]:max-w-[1250px]">
+        <div className="mx-auto mt-14 max-w-[68.75rem]">
           <CtaBanner
             title="Vous avez un projet similaire ?"
             text="Nous étudions votre besoin et vous envoyons un devis gratuit, sans engagement."

@@ -12,6 +12,9 @@ export type Realisation = {
   slug: string;
   // Kept for later but not shown anywhere (homepage card, page, sitemap).
   hidden?: boolean;
+  // false: listed only on the /realisations page, not in the homepage section (reached from its
+  // « Voir toutes nos réalisations » button). Its own page, sitemap entry and city links are unchanged.
+  homepage?: boolean;
   title: string;
   tags: string[];
   year: string;
@@ -33,14 +36,92 @@ export type Realisation = {
     photos: Photo[];
     // Questions about this project (accordion + FAQPage JSON-LD on its page). Facts from this project only.
     faq?: FaqItem[];
+    // « Le matériel installé » section: the products used on this job (pick them from `products` below).
+    // Only what the user confirmed for the job; left out, the section doesn't show.
+    products?: Product[];
   };
 };
+
+// A product shown on a project page: the manufacturer's official picture on a transparent background, and its
+// name. No model references on the site (user, 2026-12-08) — the model is only noted in a comment here.
+export type Product = { name: string; image: Photo };
 
 const brands = {
   hikvision: { name: "Hikvision", logo: { src: "/images/brands/hikvision.webp", width: 320, height: 63 } },
   dahua: { name: "Dahua", logo: { src: "/images/brands/dahua.webp", width: 262, height: 80 } },
   ajax: { name: "Ajax", logo: { src: "/images/brands/ajax.webp", width: 320, height: 71 } },
 } satisfies Record<string, Brand>;
+
+// Product catalogue for the project pages. Pictures: official Dahua / Ajax product images (transparent
+// background, white versions), trimmed and converted to WebP in public/images/produits. To add a product, add
+// its picture there and an entry here, then list it in the project's `products`.
+const products = {
+  dahuaHfw2449: {
+    name: "Caméra extérieure Dahua 4 MP", // IPC-HFW2449S-S-IL
+    image: {
+      src: "/images/produits/camera-dahua-ipc-hfw2449s-s-il.webp",
+      alt: "Caméra de surveillance extérieure Dahua 4 MP blanche",
+      width: 800,
+      height: 395,
+    },
+  },
+  ajaxStreetSiren: {
+    name: "Sirène extérieure Ajax", // StreetSiren
+    image: {
+      src: "/images/produits/sirene-exterieure-ajax-streetsiren.webp",
+      alt: "Sirène d'alarme extérieure Ajax blanche",
+      width: 543,
+      height: 545,
+    },
+  },
+  ajaxDoorProtect: {
+    name: "Détecteur d'ouverture Ajax", // DoorProtect
+    image: {
+      src: "/images/produits/detecteur-ouverture-ajax-doorprotect.webp",
+      alt: "Détecteur d'ouverture de porte Ajax blanc",
+      width: 236,
+      height: 512,
+    },
+  },
+  ajaxMotionProtect: {
+    name: "Détecteur de mouvement Ajax", // MotionProtect
+    image: {
+      src: "/images/produits/detecteur-mouvement-ajax-motionprotect.webp",
+      alt: "Détecteur de mouvement Ajax blanc",
+      width: 440,
+      height: 752,
+    },
+  },
+  // Hub (4G) — the standard hub, not Hub 2 (user, 2026-12-08). Picture from Ajax's Hub page (same casing).
+  ajaxHub4g: {
+    name: "Centrale d'alarme Ajax 4G",
+    image: {
+      src: "/images/produits/centrale-ajax-hub-4g.webp",
+      alt: "Centrale d'alarme Ajax 4G blanche",
+      width: 449,
+      height: 449,
+    },
+  },
+  // KeyPad (standard indoor keypad — model to confirm).
+  ajaxKeypad: {
+    name: "Clavier intérieur Ajax",
+    image: {
+      src: "/images/produits/clavier-interieur-ajax-keypad.webp",
+      alt: "Clavier d'alarme intérieur Ajax blanc",
+      width: 366,
+      height: 534,
+    },
+  },
+  ajaxHomeSiren: {
+    name: "Sirène intérieure Ajax", // HomeSiren
+    image: {
+      src: "/images/produits/sirene-interieure-ajax-homesiren.webp",
+      alt: "Sirène d'alarme intérieure Ajax blanche",
+      width: 440,
+      height: 441,
+    },
+  },
+} satisfies Record<string, Product>;
 
 const allRealisations: Realisation[] = [
   {
@@ -244,6 +325,17 @@ const allRealisations: Realisation[] = [
         },
       ],
       brands: [brands.dahua, brands.ajax],
+      // Listed by the user (2026-12-08): camera reference HFW2449, standard 4G hub, indoor keypad, motion
+      // detector, door contacts, outdoor siren and indoor siren (all Ajax).
+      products: [
+        products.dahuaHfw2449,
+        products.ajaxHub4g,
+        products.ajaxKeypad,
+        products.ajaxMotionProtect,
+        products.ajaxDoorProtect,
+        products.ajaxStreetSiren,
+        products.ajaxHomeSiren,
+      ],
       photos: [
         {
           src: "/images/realisations/installation-alarme-videosurveillance-maison-corconne/camera-dahua-sous-gouttiere-maison-corconne.webp",
@@ -404,17 +496,83 @@ const allRealisations: Realisation[] = [
   },
   {
     slug: "installation-camera-alarme-maison-mauguio",
-    hidden: true,
+    // Only on /realisations (user, 2026-12-02): the homepage keeps its 6 projects.
+    homepage: false,
     title: "Installation caméra de surveillance et alarme Ajax pour particulier à Mauguio",
     tags: ["Vidéosurveillance", "Alarme"],
     year: "2026",
     city: "Mauguio",
     location: "Mauguio (34 - Hérault)",
     image: {
-      src: "/images/realisations/installation-camera-dahua-alarme-ajax-maison-mauguio.webp",
-      alt: "Installation caméra de surveillance Dahua et alarme Ajax pour une maison de particulier à Mauguio (Hérault)",
+      src: "/images/realisations/installation-camera-alarme-maison-mauguio/installation-camera-dahua-alarme-ajax-maison-mauguio.webp",
+      alt: "Caméra de surveillance Dahua et détecteur de mouvement Ajax dans l'angle du plafond d'une maison à Mauguio (Hérault)",
       width: 960,
       height: 1280,
+    },
+    // Facts from the user (2026-12-02): the owner had just been robbed and called us the same week; one camera
+    // inside the house with motion detection, recording 24/7; the alarm covers every entrance and the parking.
+    // The outdoor siren and the indoor motion detector are what the photos show.
+    page: {
+      metaTitle: "Installation alarme et vidéosurveillance à Mauguio | Alarme Occitanie",
+      metaDescription:
+        "Réalisation à Mauguio (34) : après un vol, alarme Ajax sur toutes les entrées et le parking d'une maison, et caméra intérieure qui enregistre 24 h/24.",
+      client: "Particulier",
+      intro:
+        "Installation d'une alarme Ajax et d'une caméra de surveillance Dahua dans une maison à Mauguio, après un vol. L'alarme protège toutes les entrées et le parking de la maison, et la caméra intérieure enregistre 24 h/24.",
+      besoin:
+        "Le propriétaire de cette maison à Mauguio venait d'être victime d'un vol. La semaine même, il nous a contactés pour installer une alarme et un système de vidéosurveillance, afin d'être protégé en cas de nouvelle intrusion.",
+      intervention: [
+        "Prise de contact la semaine même du vol.",
+        "Pose d'une caméra de surveillance Dahua à l'intérieur de la maison, avec détection de mouvement.",
+        "Enregistrement vidéo 24 h/24.",
+        "Installation d'une alarme Ajax : détecteurs d'ouverture sur toutes les entrées de la maison et détecteurs de mouvement.",
+        "Détection d'intrusion jusque dans le parking de la maison.",
+        "Sirène extérieure sur la façade.",
+      ],
+      faq: [
+        {
+          question: "Peut-on faire installer une alarme juste après un vol ?",
+          answer:
+            "Oui. À Mauguio, le propriétaire nous a contactés la semaine même du vol : nous avons protégé toutes les entrées et le parking de sa maison avec une alarme Ajax, et installé une caméra de surveillance à l'intérieur. Nous intervenons en général dans la semaine, et le jour même en cas d'urgence.",
+        },
+        {
+          question: "Une caméra de surveillance peut-elle enregistrer 24 h/24 ?",
+          answer:
+            "Oui. La caméra Dahua installée à l'intérieur de cette maison à Mauguio enregistre en continu, 24 h/24, et détecte les mouvements. En cas d'intrusion, les images permettent de voir ce qui s'est passé.",
+        },
+        {
+          question: "Une alarme peut-elle aussi protéger le parking d'une maison ?",
+          answer:
+            "Oui. À Mauguio, nous avons posé un détecteur de mouvement Ajax dans le parking de la maison : une intrusion à cet endroit déclenche l'alarme, comme sur les entrées de la maison.",
+        },
+      ],
+      brands: [brands.dahua, brands.ajax],
+      photos: [
+        {
+          src: "/images/realisations/installation-camera-alarme-maison-mauguio/detecteur-ouverture-ajax-porte-maison-mauguio.webp",
+          alt: "Détecteur d'ouverture Ajax posé en haut d'une porte d'une maison à Mauguio",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-camera-alarme-maison-mauguio/detecteur-mouvement-ajax-interieur-maison-mauguio.webp",
+          alt: "Détecteur de mouvement Ajax dans l'angle d'une pièce, au-dessus d'une porte, dans une maison à Mauguio",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-camera-alarme-maison-mauguio/detecteur-mouvement-ajax-parking-maison-mauguio.webp",
+          alt: "Détecteur de mouvement Ajax fixé sur une poutre en bois dans le parking d'une maison à Mauguio",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-camera-alarme-maison-mauguio/sirene-exterieure-ajax-facade-maison-mauguio.webp",
+          alt: "Sirène extérieure Ajax fixée sur la façade crépie d'une maison à Mauguio (Hérault)",
+          width: 1536,
+          height: 2048,
+        },
+      ],
     },
   },
   {
@@ -489,6 +647,9 @@ const allRealisations: Realisation[] = [
 ];
 
 export const realisations = allRealisations.filter((r) => !r.hidden);
+
+// The homepage « Nos dernières réalisations » section.
+export const homepageRealisations = realisations.filter((r) => r.homepage !== false);
 
 // Page listing every project (linked from the menu, the footer and each project's breadcrumb).
 export const realisationsHref = "/realisations";

@@ -20,8 +20,14 @@ const importantH2 = "rounded-r-md bg-gold/10 py-3 pr-[0.85rem]";
 export default function ConditionsGenerales() {
   return (
     <LegalPage
-      eyebrow="Conditions générales"
-      title="Conditions de fonctionnement, responsabilités et limites des systèmes de sécurité"
+      title={
+        // Broken after the comma where the first half fits on one line (desktop); below that, text-balance
+        // spreads the words evenly instead of leaving « de sécurité » alone on the last line.
+        <>
+          Conditions de fonctionnement, responsabilités
+          <br className="max-[1023px]:hidden" /> et limites des systèmes de sécurité
+        </>
+      }
       breadcrumb="Conditions générales"
     >
       <p className={versionBadge}>Version 1.1 — En vigueur depuis le 14/08/2026</p>

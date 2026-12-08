@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 // Copied from the old site's politique-confidentialite.html — only the company identity and the host differ.
 export default function PolitiqueConfidentialite() {
   return (
-    <LegalPage eyebrow="Confidentialité" title="Politique de Confidentialité" breadcrumb="Politique de confidentialité">
+    <LegalPage title="Politique de Confidentialité" breadcrumb="Politique de confidentialité">
       <p>Date de dernière mise à jour : 21 octobre 2026</p>
 
       <p>

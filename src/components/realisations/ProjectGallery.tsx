@@ -6,7 +6,7 @@ import type { Photo } from "@/lib/realisations";
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="1.375rem" height="1.375rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={direction === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} />
     </svg>
   );
@@ -105,7 +105,7 @@ export function ProjectGallery({ photos }: { photos: Photo[] }) {
     <>
       <div
         className="mx-auto flex items-center justify-center gap-2 max-[768px]:gap-1"
-        style={{ maxWidth: "calc(3 * 0.75 * var(--gallery-max-h, 400px) + 2rem + 2 * 4rem)" }}
+        style={{ maxWidth: "calc(3 * 0.75 * var(--gallery-max-h, 25rem) + 2rem + 2 * 4rem)" }}
         role="region"
         aria-roledescription="carrousel"
         aria-label="Photos du chantier"
@@ -132,14 +132,14 @@ export function ProjectGallery({ photos }: { photos: Photo[] }) {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`Agrandir la photo ${i + 1} sur ${photos.length}`}
-                  className="group relative block size-full cursor-zoom-in overflow-hidden rounded-[18px] bg-[#f0f0f0] shadow-[0_8px_30px_rgba(0,0,0,0.08)] max-[768px]:rounded-[14px]"
+                  className="group relative block size-full cursor-zoom-in overflow-hidden rounded-[1.125rem] bg-[#f0f0f0] max-[768px]:rounded-[0.875rem]"
                 >
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     preload={i === 0}
-                    sizes="(max-width: 768px) 78vw, 420px"
+                    sizes="(max-width: 768px) 78vw, (min-width: 1537px) 27.5vw, 420px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </button>
@@ -157,8 +157,11 @@ export function ProjectGallery({ photos }: { photos: Photo[] }) {
           aria-modal="true"
           aria-label="Photos du projet"
           onClick={(e) => e.target === e.currentTarget && close()}
-          className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/90 p-4 min-[641px]:p-16"
+          className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/90 p-(--lb-pad) [--lb-pad:1rem] min-[641px]:[--lb-pad:4rem]"
         >
+          {/* Explicit size: as large as fits the screen (full width, or full height for tall screens' landscape
+              photos). With width:auto the browser used the file's own size, and since our originals are smaller
+              than the srcset widths it requests on high-density phones, photos opened tiny on mobile. */}
           <Image
             key={photos[open].src}
             src={photos[open].src}
@@ -166,14 +169,17 @@ export function ProjectGallery({ photos }: { photos: Photo[] }) {
             width={photos[open].width}
             height={photos[open].height}
             sizes="100vw"
-            className="max-h-full w-auto max-w-full rounded-[10px] object-contain"
+            style={{
+              width: `min(100%, calc((100dvh - 2 * var(--lb-pad)) * ${photos[open].width} / ${photos[open].height}))`,
+            }}
+            className="h-auto rounded-[0.625rem]"
           />
 
           <span className="absolute top-5 left-1/2 -translate-x-1/2 text-[0.9rem] font-semibold text-white/80 tabular-nums">
             {open + 1} / {photos.length}
           </span>
           <button type="button" onClick={close} aria-label="Fermer" autoFocus className={`${control} top-4 right-4`}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <svg width="1.375rem" height="1.375rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>

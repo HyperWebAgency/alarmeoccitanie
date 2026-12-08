@@ -121,7 +121,8 @@ export function Equipment() {
     const track = trackRef.current;
     if (!track) return;
     const card = track.querySelector<HTMLElement>("[data-equipment-card]");
-    const amount = (card?.offsetWidth ?? 600) + 24; // card width + gap-6 (1.5rem)
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 24; // gap-6 (1.5rem), grows on big screens
+    const amount = (card?.offsetWidth ?? 600) + gap;
     track.scrollBy({ left: direction * amount, behavior: "smooth" });
   };
 
@@ -161,7 +162,7 @@ export function Equipment() {
         Nos équipements de sécurité
       </h2>
 
-      <div className="relative mx-auto max-w-[1200px]">
+      <div className="relative mx-auto max-w-[75rem]">
         <div
           ref={trackRef}
           className="flex gap-6 overflow-x-auto overflow-y-hidden scroll-smooth px-8 py-2 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] max-[769px]:px-4 [&::-webkit-scrollbar]:hidden"
@@ -180,7 +181,7 @@ export function Equipment() {
                   openDetail(i, e.currentTarget);
                 }
               }}
-              className="group grid shrink-0 basis-[600px] grid-cols-2 grid-rows-[auto_1fr] items-start gap-x-8 gap-y-4 rounded-2xl bg-[#f8f9fa] px-8 py-7 outline-none transition-[transform,box-shadow] duration-200 ease-[ease] focus-visible:-translate-y-[3px] focus-visible:shadow-[0_8px_24px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2 pointer-fine:hover:-translate-y-[3px] pointer-fine:hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-[769px]:basis-[85vw] max-[769px]:grid-cols-1 max-[769px]:gap-6 max-[769px]:p-6"
+              className="group grid shrink-0 basis-[37.5rem] grid-cols-2 grid-rows-[auto_1fr] items-start gap-x-8 gap-y-4 rounded-2xl bg-[#f8f9fa] px-8 py-7 outline-none transition-[transform,box-shadow] duration-200 ease-[ease] focus-visible:-translate-y-[0.1875rem] focus-visible:shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2 pointer-fine:hover:-translate-y-[0.1875rem] pointer-fine:hover:shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.08)] max-[769px]:basis-[85vw] max-[769px]:grid-cols-1 max-[769px]:gap-6 max-[769px]:p-6"
             >
               <h3 className="col-span-2 font-poppins text-[1.5rem] leading-[1.3] font-bold text-[#1a1a1a] max-[769px]:col-span-1 max-[769px]:text-center max-[769px]:text-[1.25rem]">
                 {item.title}
@@ -191,9 +192,10 @@ export function Equipment() {
                   src={item.image.src}
                   alt={item.alt}
                   width={item.image.width}
+                  sizes={`(min-width: 1537px) ${(item.image.width / 15.36).toFixed(2)}vw, ${item.image.width}px`}
                   height={item.image.height}
-                  className={`mx-auto w-auto max-w-full rounded-lg object-contain max-[769px]:h-[200px] ${
-                    item.image.small ? "h-[200px]" : "h-[230px]"
+                  className={`mx-auto w-auto max-w-full rounded-lg object-contain max-[769px]:h-[12.5rem] ${
+                    item.image.small ? "h-[12.5rem]" : "h-[14.375rem]"
                   }`}
                 />
               </div>
@@ -203,8 +205,8 @@ export function Equipment() {
                 <span className="mt-3 inline-flex items-center gap-[0.35rem] text-[0.85rem] font-bold text-gold-dark">
                   Voir les détails
                   <svg
-                    width="16"
-                    height="16"
+                    width="1rem"
+                    height="1rem"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -212,7 +214,7 @@ export function Equipment() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="transition-transform duration-200 ease-[ease] pointer-fine:group-hover:translate-x-[3px]"
+                    className="transition-transform duration-200 ease-[ease] pointer-fine:group-hover:translate-x-[0.1875rem]"
                   >
                     <path d="M9 18l6-6-6-6" />
                   </svg>
@@ -227,9 +229,9 @@ export function Equipment() {
             type="button"
             aria-label="Équipement précédent"
             onClick={() => scrollByCard(-1)}
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#1a1a1a] shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-colors duration-300 pointer-fine:hover:border-gold pointer-fine:hover:bg-gold pointer-fine:hover:text-navy max-[769px]:size-10"
+            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#1a1a1a] transition-colors duration-300 pointer-fine:hover:border-gold pointer-fine:hover:bg-gold pointer-fine:hover:text-navy max-[769px]:size-10"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
@@ -237,9 +239,9 @@ export function Equipment() {
             type="button"
             aria-label="Équipement suivant"
             onClick={() => scrollByCard(1)}
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#1a1a1a] shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-colors duration-300 pointer-fine:hover:border-gold pointer-fine:hover:bg-gold pointer-fine:hover:text-navy max-[769px]:size-10"
+            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#1a1a1a] transition-colors duration-300 pointer-fine:hover:border-gold pointer-fine:hover:bg-gold pointer-fine:hover:text-navy max-[769px]:size-10"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
@@ -261,8 +263,8 @@ export function Equipment() {
         <div
           ref={modalRef}
           tabIndex={-1}
-          className={`relative max-h-[calc(100vh-3rem)] w-full max-w-[520px] overflow-y-auto rounded-[20px] bg-white px-8 pt-10 pb-8 shadow-[0_20px_60px_rgba(0,0,0,0.3)] outline-none transition-transform duration-250 ease-[ease] max-md:px-6 max-md:pt-[2.2rem] max-md:pb-6 ${
-            open ? "[transform:translateY(0)_scale(1)]" : "[transform:translateY(20px)_scale(0.97)]"
+          className={`relative max-h-[calc(100vh-3rem)] w-full max-w-[32.5rem] overflow-y-auto rounded-[1.25rem] bg-white px-8 pt-10 pb-8 shadow-[0_1.25rem_3.75rem_rgba(0,0,0,0.3)] outline-none transition-transform duration-250 ease-[ease] max-md:px-6 max-md:pt-[2.2rem] max-md:pb-6 ${
+            open ? "[transform:translateY(0)_scale(1)]" : "[transform:translateY(1.25rem)_scale(0.97)]"
           }`}
         >
           <button
@@ -279,8 +281,9 @@ export function Equipment() {
               src={active.image.src}
               alt={active.alt}
               width={active.image.width}
+              sizes={`(min-width: 1537px) ${(active.image.width / 15.36).toFixed(2)}vw, ${active.image.width}px`}
               height={active.image.height}
-              className="h-[220px] w-auto max-w-full rounded-lg object-contain"
+              className="h-[13.75rem] w-auto max-w-full rounded-lg object-contain"
             />
           </div>
 

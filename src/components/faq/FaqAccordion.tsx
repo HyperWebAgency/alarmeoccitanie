@@ -55,18 +55,17 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
             role="region"
             aria-labelledby={questionId}
             className={`overflow-hidden transition-[max-height,padding-bottom] duration-500 [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] ${
-              open ? "max-h-[800px] pb-6" : "max-h-0 pb-0"
+              open ? "max-h-[50rem] pb-6" : "max-h-0 pb-0"
             }`}
           >
-            {/* Capped so the line length stays readable even where the grid column widens (min-[1600px]:). */}
-            <p className="text-[1rem] leading-[1.7] text-[#666] max-[769px]:text-[0.95rem] min-[1600px]:max-w-[720px]">{item.answer}</p>
+            <p className="text-[1rem] leading-[1.7] text-[#666] max-[769px]:text-[0.95rem]">{item.answer}</p>
             {item.cta && (
               <Link
                 href={item.cta.href}
                 // Collapsed items keep this in the DOM (for the max-height animation) but out of
                 // the tab order, so keyboard users can't tab into a button they can't see.
                 tabIndex={open ? undefined : -1}
-                className="mt-4 inline-flex items-center rounded-full bg-gold px-6 py-[0.7rem] text-[0.9rem] font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-[0_4px_15px_rgba(200,153,47,0.4)]"
+                className="mt-4 inline-flex items-center rounded-full bg-gold px-6 py-[0.7rem] text-[0.9rem] font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
               >
                 {item.cta.label}
               </Link>

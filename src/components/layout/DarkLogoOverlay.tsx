@@ -12,8 +12,8 @@ export function DarkLogoOverlay() {
       width={800}
       height={276}
       loading="eager"
-      sizes="190px"
-      className="pointer-events-none absolute top-5 left-12 z-[1070] hidden h-[62px] w-auto lg:block"
+      sizes="(min-width: 1537px) 12.5vw, 190px"
+      className="pointer-events-none absolute top-5 left-12 z-[1070] hidden h-[3.875rem] w-auto animate-nav-fade-in-down motion-reduce:animate-none lg:block"
     />
   );
 }

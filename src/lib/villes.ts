@@ -1,0 +1,322 @@
+// City pages ("Installation d'alarme à <Ville>", "Installation de vidéosurveillance à <Ville>") + the
+// "Zones d'intervention" hub that lists them. One entry per city, one `pages` entry per service:
+// each page is served at /<service slug prefix>-<city slug> (e.g. /installation-alarme-anduze).
+// The shared sections are written once per service; each city adds its own local copy and real photos
+// (no pages that only swap the city name — Google treats those as doorway pages).
+
+import type { FaqItem } from "./faq";
+import type { Photo } from "./realisations";
+
+export type VilleService = "alarme" | "videosurveillance";
+
+// The homepage hero photo: the default hero background of every city page that doesn't set its own `image`.
+const homeHeroImage: Photo = {
+  src: "/images/hero/installation-videosurveillance-alarme-montpellier.webp",
+  alt: "Caméra de surveillance installée sur la façade d'une maison",
+  width: 1536,
+  height: 1024,
+};
+
+export const villeServices = {
+  alarme: {
+    label: "Alarme",
+    slugPrefix: "installation-alarme",
+    // "Un projet d'alarme à <Ville> ?" (CTA title).
+    projet: "d'alarme",
+    // "Vos questions sur l'alarme à <Ville>" (FAQ title).
+    sujet: "l'alarme",
+    heroImage: homeHeroImage,
+    sellingPoints: [
+      "Sans engagement et sans abonnement",
+      "Garantie sur tout le matériel installé",
+      "Entreprise locale, SAV disponible 7/7",
+      "Alerte à distance sur smartphone",
+      "Devis et déplacement gratuits",
+    ],
+  },
+  videosurveillance: {
+    label: "Vidéosurveillance",
+    slugPrefix: "installation-videosurveillance",
+    projet: "de vidéosurveillance",
+    // "Vos questions sur les systèmes de sécurité à <Ville>": a searched keyword (user, 2026-11-03).
+    sujet: "les systèmes de sécurité",
+    // Every vidéosurveillance city page uses the homepage hero photo (user's choice, 2026-11-03).
+    heroImage: homeHeroImage,
+    sellingPoints: [
+      "Sans engagement et sans abonnement",
+      "Garantie sur tout le matériel installé",
+      "Entreprise locale, SAV disponible 7/7",
+      "Images en direct sur smartphone",
+      "Devis et déplacement gratuits",
+    ],
+  },
+} satisfies Record<VilleService, { label: string; slugPrefix: string; projet: string; sujet: string; heroImage: Photo; sellingPoints: string[] }>;
+
+export type VilleNeed = { icon: string; title: string; text: string };
+
+export type VillePage = {
+  // Page under construction: noindex and left out of the sitemap. Remove once the page is complete.
+  inProgress?: boolean;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  // Hero text under the H1: starts with the keyword.
+  intro: string;
+  // Hero background. Leave it out to use the service's default (the homepage hero photo).
+  image?: Photo;
+  // Which part of the background shows (CSS object-position), when the centre isn't right.
+  imagePosition?: string;
+  // Lighter dark filter over the photo, for bright photos that the homepage filter makes too dark.
+  lightOverlay?: boolean;
+  // "Notre dernière intervention" section, about the city's first réalisation (photos, facts and brands come
+  // from it). Written for this page: not a copy of the réalisation page's text.
+  intervention?: { title: string; text: string };
+  // "Ce que recherchaient nos clients…" section (same layout as the homepage one), written for this city.
+  needs?: { title: string; items: VilleNeed[] };
+  // City FAQ (accordion + FAQPage JSON-LD). Sourced figures only (SSMSI, INSEE, CNIL…), year and level stated
+  // in the answer; questions must differ from the homepage FAQ, the réalisations and the city's other page.
+  faq?: FaqItem[];
+};
+
+export type Ville = {
+  slug: string;
+  name: string;
+  department: string;
+  // Kept for later but not shown anywhere (pages, hub, sitemap).
+  hidden?: boolean;
+  // Projects done in or near the city (slugs from src/lib/realisations.ts), linked from its pages and the hub.
+  realisations: string[];
+  pages: Partial<Record<VilleService, VillePage>>;
+};
+
+const allVilles: Ville[] = [
+  {
+    slug: "anduze",
+    name: "Anduze",
+    department: "Gard (30)",
+    realisations: ["installation-8-cameras-surveillance-villa-anduze"],
+    pages: {
+      alarme: {
+        metaTitle: "Installation Alarme à Anduze | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation d'alarme à Anduze (30) pour maison, villa et commerce : pose, mise en service et alerte sur smartphone. Sans abonnement, devis gratuit.",
+        h1: "Installation d'alarme à Anduze",
+        intro:
+          "Installation d'alarme à Anduze et dans ses environs, pour votre maison, votre villa ou votre commerce. Nous posons et mettons en service votre système d'alarme, avec une alerte sur votre smartphone en cas d'intrusion.",
+        image: {
+          src: "/images/villes/installation-alarme-anduze-installateur.webp",
+          alt: "Installation d'alarme à Anduze",
+          width: 1672,
+          height: 941,
+        },
+        // Keeps the installer in frame on phones (the hero is almost square there).
+        imagePosition: "60% 50%",
+        lightOverlay: true,
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur alarme à Anduze",
+          items: [
+            {
+              icon: "/images/icons/intrusion.svg",
+              title: "Être alerté tout de suite sur son téléphone",
+              text: "En cas d'intrusion, l'alerte arrive sur votre smartphone, où que vous soyez.",
+            },
+            {
+              icon: "/images/icons/videosurveillance.svg",
+              title: "Une alarme qui fonctionne avec leurs caméras",
+              text: "Alarme et vidéosurveillance couplées : à Anduze, nous avons relié 8 caméras Dahua à l'alarme Ajax d'une villa.",
+            },
+            {
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Pour la maison comme pour le commerce",
+              text: "Une installation adaptée à chaque besoin, de la villa au local professionnel.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur qui se déplace à Anduze",
+              text: "Nous intervenons à Anduze et dans ses environs. Devis et déplacement gratuits, sans abonnement obligatoire.",
+            },
+          ],
+        },
+        faq: [
+          {
+            question: "Les cambriolages sont-ils fréquents à Anduze ?",
+            answer:
+              "Le niveau du Gard est proche de la moyenne nationale : 2 629 cambriolages de logement y ont été enregistrés en 2025, soit environ 5,9 pour 1 000 logements, contre 5,6 en France, selon le ministère de l'Intérieur. Le chiffre propre à Anduze n'est pas publié, car les données des petites communes sont protégées par le secret statistique. Dans le Gard, ce nombre a baissé par rapport à 2024 (2 991).",
+          },
+          {
+            question: "Comment protéger une résidence secondaire à Anduze ?",
+            answer:
+              "Avec une alarme qui vous prévient à distance, et en signalant votre absence aux forces de l'ordre. À Anduze, environ un logement sur sept est une résidence secondaire ou un logement occasionnel (14,8 % en 2023 selon l'Insee, contre 9,7 % en France). L'Opération Tranquillité Vacances, gratuite et possible toute l'année, couvre aussi les résidences secondaires en zone gendarmerie, pour une absence allant jusqu'à 12 mois.",
+          },
+          {
+            question: "Qui est prévenu quand mon alarme se déclenche ?",
+            answer:
+              "Vous, directement sur votre smartphone, ainsi que les proches que vous ajoutez dans l'application. Avec une alarme Ajax, l'administrateur peut inviter d'autres utilisateurs, qui reçoivent eux aussi les alertes sur leur téléphone. Sur place, la sirène se déclenche en même temps. Si l'intrusion se confirme, c'est à vous d'appeler le 17 pour prévenir la police ou la gendarmerie.",
+          },
+          {
+            question: "Mon chien ou mon chat va-t-il déclencher l'alarme ?",
+            answer:
+              "Pas forcément. Ajax propose des détecteurs de mouvement conçus pour ignorer les animaux jusqu'à 20 kg et 50 cm de hauteur, à condition d'être posés et réglés correctement, notamment à 2,4 m de haut. Un chat qui grimpe sur un meuble près du détecteur peut toutefois le déclencher : l'emplacement des détecteurs se choisit donc en fonction de vos animaux.",
+          },
+          {
+            question: "Vous déplacez-vous à Anduze pour installer une alarme ?",
+            answer:
+              "Oui, nous intervenons à Anduze et dans ses environs, avec un devis et un déplacement gratuits. Nous venons en général dans la semaine, et le jour même en cas d'urgence. Pour une maison, la pose prend d'une demi-journée à une journée, jusqu'à 3 jours selon le projet, et aucun abonnement n'est obligatoire.",
+          },
+        ],
+        intervention: {
+          title: "Des caméras couplées à une alarme Ajax dans une villa à Anduze",
+          text: "Dans cette villa d'Anduze, l'alarme Ajax était déjà en place. Nous l'avons complétée avec 8 caméras Dahua à détection humaine, couplées au système d'alarme. En cas d'intrusion, le flash lumineux et la sirène intégrés aux caméras dissuadent l'intrus avant qu'il n'atteigne la maison.",
+        },
+      },
+      videosurveillance: {
+        metaTitle: "Installation Vidéosurveillance à Anduze | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation de vidéosurveillance à Anduze (30) : caméras de surveillance à détection humaine et images en direct sur smartphone. Devis gratuit.",
+        h1: "Installation de vidéosurveillance à Anduze",
+        intro:
+          "Installation de vidéosurveillance à Anduze et dans ses environs : caméras de surveillance pour votre maison, votre villa ou votre commerce, avec vos images en direct sur smartphone. Nous avons récemment équipé une villa d'Anduze de 8 caméras Dahua à détection humaine.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Anduze",
+          items: [
+            {
+              icon: "/images/icons/videosurveillance.svg",
+              title: "Repérer une personne, pas un animal",
+              text: "Nos caméras à détection humaine distinguent une personne d'un animal ou d'un mouvement de végétation : moins de fausses alertes autour de la maison.",
+            },
+            {
+              icon: "/images/icons/acces-a-distance-camera.svg",
+              title: "Voir sa maison à distance",
+              text: "Vos caméras en direct sur votre smartphone, où que vous soyez, ou directement sur place. Sans abonnement.",
+            },
+            {
+              icon: "/images/icons/intrusion.svg",
+              title: "Dissuader avant l'intrusion",
+              text: "Flash lumineux et sirène intégrés à la caméra : l'intrus sait qu'il est repéré avant d'atteindre la maison.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur qui se déplace à Anduze",
+              text: "Nous intervenons à Anduze et dans ses environs, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        faq: [
+          {
+            question: "Ai-je le droit de filmer ma voiture garée devant chez moi ?",
+            answer:
+              "Non, pas si elle est garée sur la voie publique : la CNIL interdit aux particuliers de filmer la rue, même pour surveiller leur véhicule garé devant chez eux. Ce type de vol concerne aussi Anduze, où 16 vols dans les véhicules ont été enregistrés en 2025 selon le ministère de l'Intérieur. Une caméra peut en revanche surveiller une voiture garée dans votre cour, votre allée ou votre garage.",
+          },
+          {
+            question: "Que faire si ma caméra filme un cambrioleur ?",
+            answer:
+              "Appelez le 17 si l'intrus est encore sur place, puis portez plainte à la gendarmerie en signalant que vous avez des enregistrements : les enquêteurs pourront vous les demander. Gardez une copie des images sans les modifier et évitez de les publier sur les réseaux sociaux. En cas de vol, déclarez aussi le sinistre à votre assureur dans les 2 jours ouvrés : vos images appuieront votre déclaration.",
+          },
+          {
+            question: "Une caméra de surveillance peut-elle filmer chez le voisin ?",
+            answer:
+              "Non. Selon la CNIL, un particulier ne peut filmer que sa propriété, par exemple sa maison, son jardin ou son chemin d'accès privé, et doit respecter la vie privée de ses voisins et des passants. Si le champ d'une caméra déborde sur le terrain voisin, il faut la réorienter ou masquer la partie concernée de l'image dans ses réglages.",
+          },
+          {
+            question: "Combien de caméras faut-il pour surveiller une maison ?",
+            answer:
+              "Tout dépend du nombre d'accès et de la configuration du terrain. À Anduze, nous avons posé 8 caméras Dahua pour surveiller les abords d'une villa, alors qu'une maison plus petite peut n'en demander que deux ou trois. Nous nous déplaçons gratuitement pour repérer les zones à couvrir, puis nous vous proposons le nombre de caméras adapté dans un devis gratuit.",
+          },
+        ],
+        intervention: {
+          title: "8 caméras à détection humaine pour une villa à Anduze",
+          text: "Le propriétaire de cette villa à Anduze voulait repérer toute présence humaine aux abords de sa maison. Nous avons posé 8 caméras Dahua qui distinguent une personne d'un animal ou de la végétation, pour limiter les fausses alertes. Flash lumineux et sirène intégrés, couplage avec son alarme Ajax : l'intrus est repéré et dissuadé.",
+        },
+      },
+    },
+  },
+  {
+    slug: "mauguio",
+    name: "Mauguio",
+    department: "Hérault (34)",
+    realisations: ["installation-camera-alarme-maison-mauguio"],
+    // Vidéosurveillance only for Mauguio (user, 2026-11-30).
+    pages: {
+      videosurveillance: {
+        metaTitle: "Installation Vidéosurveillance à Mauguio | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation de vidéosurveillance à Mauguio et Carnon (34) : caméras de surveillance pour maison, appartement et commerce, images en direct sur smartphone. Devis gratuit.",
+        h1: "Installation de vidéosurveillance à Mauguio",
+        intro:
+          "Installation de vidéosurveillance à Mauguio et à Carnon : caméras de surveillance pour votre maison, votre appartement ou votre commerce, avec vos images en direct sur smartphone. Nous avons récemment équipé la maison d'un particulier à Mauguio en vidéosurveillance et en alarme.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Mauguio",
+          items: [
+            {
+              icon: "/images/icons/videosurveillance.svg",
+              title: "Vérifier ce qui se passe quand l'alarme sonne",
+              text: "Caméra et alarme installées ensemble : quand un détecteur se déclenche, vous regardez la caméra sur votre téléphone pour savoir s'il s'agit d'une vraie intrusion.",
+            },
+            {
+              icon: "/images/icons/acces-a-distance-camera.svg",
+              title: "Garder un œil sur la maison à distance",
+              text: "Vos images en direct sur votre smartphone, au travail comme en vacances. Sans abonnement.",
+            },
+            {
+              icon: "/images/icons/maison.svg",
+              title: "Surveiller l'intérieur comme l'extérieur",
+              text: "Des caméras posées aux bons endroits : entrée, pièce de vie, jardin, accès au garage.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Mauguio",
+              text: "Basés à Castelnau-le-Lez, nous intervenons à Mauguio et à Carnon dans la semaine, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        // Written for this page (no brands, user 2026-12-01), from the facts of the Mauguio project.
+        intervention: {
+          title: "Une caméra qui enregistre 24 h/24 dans une maison à Mauguio",
+          text: "Victime d'un vol, ce propriétaire de Mauguio nous a appelés la semaine même. Nous avons installé à l'intérieur de sa maison une caméra à détection de mouvement qui enregistre 24 h/24, ainsi qu'une alarme qui surveille chaque entrée et le parking.",
+        },
+        // Sourced (city-faq-researcher, 2026-11-30): SSMSI 2025 commune/département data, Insee 2023 (dossier
+        // complet COM-34154, LOG T2/T3), CNIL "vidéosurveillance chez soi".
+        faq: [
+          {
+            question: "Mauguio est-elle plus exposée aux cambriolages que la moyenne de l'Hérault ?",
+            answer:
+              "Non, Mauguio se situe un peu en dessous : 68 cambriolages de logement y ont été enregistrés en 2025, soit environ 5,3 pour 1 000 logements, contre 6,3 dans l'Hérault et 5,6 en France, selon les chiffres du ministère de l'Intérieur. Ce chiffre concerne toute la commune, Carnon compris. Il a baissé par rapport à 2024, année où 83 cambriolages avaient été enregistrés à Mauguio.",
+          },
+          {
+            question: "Faut-il une connexion internet pour surveiller sa résidence secondaire à Carnon ?",
+            answer:
+              "Oui, pour voir vos caméras et recevoir les alertes sur votre smartphone, le système doit être relié à internet, par une box classique ou une box 4G. Sans connexion, les caméras continuent d'enregistrer sur place, mais les images ne se consultent qu'une fois dans le logement. C'est un point à prévoir à Mauguio, où près d'un logement sur trois est une résidence secondaire ou un logement occasionnel (31 % en 2023 selon l'Insee, contre 9,7 % en France).",
+          },
+          {
+            question: "Peut-on installer une caméra de surveillance dans un appartement ?",
+            answer:
+              "Oui, à l'intérieur de votre logement, par exemple face à la porte d'entrée ou à la baie vitrée qui donne sur le balcon. Selon la CNIL, un particulier ne peut filmer que sa propriété : la caméra ne doit donc filmer ni le palier ou l'escalier de la résidence, ni la rue, ni chez les voisins. À Mauguio, plus d'un logement sur deux est un appartement (57 % en 2023 selon l'Insee, contre 44 % en France).",
+          },
+          {
+            question: "Avez-vous déjà installé des caméras de surveillance à Mauguio ?",
+            answer:
+              "Oui : à Mauguio, nous avons posé un système de vidéosurveillance Dahua et une alarme Ajax dans la maison d'un particulier. Basés à Castelnau-le-Lez, nous intervenons dans toute la commune, Carnon compris, avec un devis et un déplacement gratuits, en général dans la semaine et le jour même en cas d'urgence. Pour une maison, la pose prend d'une demi-journée à une journée, jusqu'à 3 jours selon le projet, sans abonnement obligatoire.",
+          },
+        ],
+      },
+    },
+  },
+];
+
+export const villes = allVilles.filter((v) => !v.hidden);
+
+export const zonesHref = "/zones-intervention";
+
+export const villeSlug = (service: VilleService, ville: Ville) => `${villeServices[service].slugPrefix}-${ville.slug}`;
+export const villeHref = (service: VilleService, ville: Ville) => `/${villeSlug(service, ville)}`;
+
+// Every city page, flattened: what the /[slug] route, the hub and the sitemap read.
+export const villePages = villes.flatMap((ville) =>
+  (Object.keys(ville.pages) as VilleService[]).map((service) => ({
+    slug: villeSlug(service, ville),
+    href: villeHref(service, ville),
+    service,
+    ville,
+    page: ville.pages[service]!,
+  })),
+);

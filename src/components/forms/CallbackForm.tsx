@@ -30,9 +30,9 @@ export const phonePath =
 
 const fieldBase =
   "w-full rounded-xl border-[1.5px] bg-white px-[1.1rem] py-[0.95rem] text-[0.95rem] text-[#1a1a1a] transition-[border-color,box-shadow] duration-200 ease-[ease] outline-none placeholder:text-[#aaa]";
-const fieldOk = "border-[#e2e2e2] focus:border-gold focus:shadow-[0_0_0_3px_rgba(200,153,47,0.12)]";
-const fieldInvalid = "border-[#e02424] shadow-[0_0_0_3px_rgba(224,36,36,0.12)]";
-const inputMobile = "max-md:px-[0.9rem] max-md:py-3 max-md:text-[0.9rem]";
+const fieldOk = "border-[#e2e2e2] focus:border-gold focus:shadow-[0_0_0_0.1875rem_rgba(200,153,47,0.12)]";
+const fieldInvalid = "border-[#e02424] shadow-[0_0_0_0.1875rem_rgba(224,36,36,0.12)]";
+const inputMobile = "max-md:px-[0.9rem] max-md:py-3 max-md:text-base";
 
 // Form state: client-side validation first, then the Formspree submit function.
 export function useCallbackForm(action: FormAction, { besoinRequired = true }: { besoinRequired?: boolean } = {}) {
@@ -102,7 +102,7 @@ export function CallbackFormFields({ form, hidden = {}, besoinRequired = true }:
           className={`flex items-stretch overflow-hidden rounded-xl border-[1.5px] bg-white transition-[border-color,box-shadow] duration-200 ease-[ease] ${
             isInvalid("telephone")
               ? fieldInvalid
-              : "border-[#e2e2e2] focus-within:border-gold focus-within:shadow-[0_0_0_3px_rgba(200,153,47,0.12)]"
+              : "border-[#e2e2e2] focus-within:border-gold focus-within:shadow-[0_0_0_0.1875rem_rgba(200,153,47,0.12)]"
           }`}
         >
           <span aria-hidden="true" className="flex items-center border-r-[1.5px] border-[#e2e2e2] bg-[#f7f7f7] px-[0.9rem] text-[1.2rem]">
@@ -160,8 +160,8 @@ export function CallbackFormFields({ form, hidden = {}, besoinRequired = true }:
         className="flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#e2e2e2] bg-white px-4 py-[0.85rem] text-[0.95rem] text-[#1a1a1a] transition-[border-color,background-color] duration-200 ease-[ease] hover:border-gold hover:bg-gold/4 max-md:px-[0.9rem] max-md:py-[0.7rem] max-md:text-[0.88rem]"
       >
         <svg
-          width="18"
-          height="18"
+          width="1.125rem"
+          height="1.125rem"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

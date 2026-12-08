@@ -20,16 +20,16 @@ function Star() {
 // Google review badge for white backgrounds — a smaller/slicker variant of the homepage hero's badge.
 export function ReviewBadge({ className = "" }: { className?: string }) {
   return (
-    <div className={`inline-flex w-fit items-center gap-[0.7rem] rounded-[60px] border border-[#ececec] bg-[#f5f5f5] px-4 py-[0.45rem] ${className}`}>
-      <GoogleIcon className="size-[18px] shrink-0" />
+    <div className={`inline-flex w-fit items-center gap-[0.7rem] rounded-[3.75rem] border border-[#ececec] bg-[#f5f5f5] px-4 py-[0.45rem] ${className}`}>
+      <GoogleIcon className="size-[1.125rem] shrink-0" />
       <div className="flex">
         {avatars.map((a, i) => (
           <div
             key={a.src}
             style={{ zIndex: avatars.length - i }}
-            className="relative size-7 overflow-hidden rounded-full border-[1.5px] border-white/80 not-first:-ml-[10px]"
+            className="relative size-7 overflow-hidden rounded-full border-[1.5px] border-white/80 not-first:-ml-[0.625rem]"
           >
-            <Image src={a.src} alt={a.alt} width={28} height={28} className="size-full object-cover" />
+            <Image src={a.src} alt={a.alt} width={28} sizes="(min-width: 1537px) 1.82vw, 28px" height={28} className="size-full object-cover" />
           </div>
         ))}
       </div>
@@ -37,7 +37,7 @@ export function ReviewBadge({ className = "" }: { className?: string }) {
         <span className="text-[0.85rem] leading-[1.2] font-bold text-[#1a1a1a]">+ de {site.rating.count}</span>
         <span className="text-[0.68rem] text-[#777]">Avis Google</span>
       </div>
-      <div aria-hidden="true" className="h-[26px] w-px bg-[#ddd]" />
+      <div aria-hidden="true" className="h-[1.625rem] w-px bg-[#ddd]" />
       <div className="flex flex-col items-center">
         <span className="text-[0.85rem] leading-[1.2] font-bold text-[#1a1a1a]">{site.rating.value}/5</span>
         <div className="flex gap-px" aria-label={`Note de ${site.rating.value} sur 5`} role="img">

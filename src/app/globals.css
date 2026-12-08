@@ -8,7 +8,12 @@
   --color-gold-dark: #8a6a1f;
 
   --animate-hero-fade-in-up: heroFadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-  --animate-hero-bounce: heroBounce 2s infinite;
+  /* Page arrival, with the hero: the navbar (and logo) slides down from the top, then the « Rappelez-moi » tab
+     slides in from the right edge once the hero's button is in. `backwards` hides them during the delay and
+     drops the animation once it ends, so no transform is left on the navbar (a leftover one would become the
+     containing block of the fixed mobile menu inside it). */
+  --animate-nav-fade-in-down: navFadeInDown 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  --animate-tab-slide-in: tabSlideIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.7s backwards;
   /* zozo moves the logos 0.5px/frame (≈30px/s at 60Hz): one 1840px copy in 61.33s. */
   --animate-trust-marquee: trustMarquee 61.33s linear infinite;
   /* "Les marques qu'on maîtrise" — two logo columns scrolling opposite ways, 28s/loop like zozo. */
@@ -31,7 +36,7 @@
   @keyframes funnelStep {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(0.625rem);
     }
     to {
       opacity: 1;
@@ -54,15 +59,24 @@
       transform: translateY(0);
     }
   }
-  @keyframes heroBounce {
-    0%, 20%, 50%, 80%, 100% {
-      transform: translateY(0);
+  @keyframes navFadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
     }
-    40% {
-      transform: translateY(-10px);
+    to {
+      opacity: 1;
+      transform: none;
     }
-    60% {
-      transform: translateY(-5px);
+  }
+  @keyframes tabSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
   @keyframes trustMarquee {
@@ -88,20 +102,10 @@
   }
 }
 
-/* Photo height in the realisations carousel (ProjectGallery.tsx, desktop: 3 photos side by side) — taller on
-   bigger screens only. */
+/* Photo height in the realisations carousel (ProjectGallery.tsx, desktop: 3 photos side by side). In rem, so it
+   grows with the rest of the site on big screens (see the html font-size below). */
 :root {
-  --gallery-max-h: 400px;
-}
-@media (min-width: 1600px) {
-  :root {
-    --gallery-max-h: 460px;
-  }
-}
-@media (min-width: 2200px) {
-  :root {
-    --gallery-max-h: 520px;
-  }
+  --gallery-max-h: 25rem;
 }
 
 @theme inline {
@@ -111,7 +115,18 @@
   --font-roboto: var(--font-roboto-family), sans-serif;
 }
 
+/* Big screens: the whole site grows with the screen, keeping the look it has on the laptop it was designed on
+   (1536x840 browser), like Ibtihel and Vincent. Every size is in rem, so everything scales together.
+   - 1536px wide or less (laptop, 1440, tablets, phones): stays the browser's 16px -> those layouts are unchanged.
+   - Bigger: 16px x min(width / 1536, height / 840) -> about x1.2 on a 1920 screen, x1.6 on a 27" 2560x1440,
+     limited by the height on ultrawides so nothing gets taller than the screen allows.
+   - max(100%, ...) keeps the visitor's own browser font size setting as the minimum.
+   Media queries and breakpoints are not affected: their rem is always the browser's 16px.
+   Rule for new code: size things in rem (Tailwind spacing/text scales or [Nrem]), not px — px won't grow. Only
+   1px hairlines and border widths stay in px. Don't add min-[1600px]-style "bigger on big screens" tweaks: the
+   scaling already does it, they would double it. */
 html {
+  font-size: max(100%, min(100vw / 96, 100svh / 52.5));
   scroll-behavior: smooth;
 }
 

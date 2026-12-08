@@ -5,6 +5,7 @@ import { submitToFormspree } from "@/lib/formspree";
 import { readContact, validateContact, type ContactField, type ContactState } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { withNetworkGuard } from "@/components/forms/CallbackForm";
+import { Select } from "@/components/ui/Select";
 
 // Contact page form: posts the message straight to Formspree from the browser.
 async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
@@ -40,25 +41,16 @@ const projectTypes = [
 
 const label = "mb-[0.6rem] block text-[0.9rem] font-medium tracking-[0.5px] text-[#1a1a1a]";
 const fieldBase =
-  "w-full rounded-[10px] border bg-white px-[1.2rem] py-4 text-[1rem] text-[#1a1a1a] transition-[border-color,box-shadow] duration-300 ease-[ease] outline-none placeholder:text-[#999] max-md:px-[1rem] max-md:py-[0.85rem] max-md:text-[0.95rem]";
-const fieldOk = "border-[#e0e0e0] focus:border-gold focus:shadow-[0_0_10px_rgba(200,153,47,0.1)]";
-const fieldInvalid = "border-[#e02424] shadow-[0_0_0_3px_rgba(224,36,36,0.12)]";
-
-// Custom select arrow (zozo's inline SVG chevron), applied via style so the data URI
-// doesn't have to survive Tailwind's arbitrary-value class parsing.
-const selectArrowStyle = {
-  backgroundImage:
-    "url(\"data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6,9 12,15 18,9'/></svg>\")",
-  backgroundRepeat: "no-repeat",
-  backgroundPosition: "right 1rem center",
-  backgroundSize: "16px",
-};
+  "w-full rounded-[0.625rem] border bg-white px-[1.2rem] py-4 text-[1rem] text-[#1a1a1a] transition-[border-color,box-shadow] duration-300 ease-[ease] outline-none placeholder:text-[#999] max-md:px-[1rem] max-md:py-[0.85rem] max-md:text-base";
+const fieldOk = "border-[#e0e0e0] focus:border-gold focus:shadow-[0_0_0.625rem_rgba(200,153,47,0.1)]";
+const fieldInvalid = "border-[#e02424] shadow-[0_0_0_0.1875rem_rgba(224,36,36,0.12)]";
 
 // Progressive disclosure: phone / project type / postal code slide into view once the
 // visitor has typed an email (zozo's behaviour, triggered by the email field's input event).
+// The clipping is lifted while the project-type list is open, so it can hang over the fields below.
 const conditional = (shown: boolean) =>
-  `overflow-hidden transition-[max-height,opacity,margin-bottom] duration-[0.4s] ease-[cubic-bezier(0.23,1,0.32,1)] ${
-    shown ? "max-h-[220px] opacity-100 mb-[1.2rem]" : "invisible max-h-0 opacity-0 mb-0"
+  `overflow-hidden transition-[max-height,opacity,margin-bottom] duration-[0.4s] ease-[cubic-bezier(0.23,1,0.32,1)] has-aria-expanded:overflow-visible ${
+    shown ? "max-h-[13.75rem] opacity-100 mb-[1.2rem]" : "invisible max-h-0 opacity-0 mb-0"
   }`;
 
 // Contact page form: name, email, message, then (revealed progressively) phone, project type, postal code.
@@ -98,8 +90,8 @@ export function ContactForm() {
     return (
       <div className="py-6 text-center">
         <svg
-          width="56"
-          height="56"
+          width="3.5rem"
+          height="3.5rem"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#4CAF50"
@@ -170,7 +162,7 @@ export function ContactForm() {
           required
           placeholder="Décrivez-nous votre projet : type de local, surface, besoins spécifiques, contraintes, budget approximatif..."
           aria-invalid={isInvalid("message") || undefined}
-          className={`${fieldBase} min-h-[100px] resize-y ${isInvalid("message") ? fieldInvalid : fieldOk}`}
+          className={`${fieldBase} min-h-[6.25rem] resize-y ${isInvalid("message") ? fieldInvalid : fieldOk}`}
         />
       </div>
 
@@ -189,23 +181,18 @@ export function ContactForm() {
             className={`${fieldBase} ${isInvalid("phone") ? fieldInvalid : fieldOk}`}
           />
         </div>
-        <div className="w-1/2 max-[969px]:w-full">
-          <label htmlFor="subject" className={label}>
+        <div className="w-1/2 min-w-0 max-[969px]:w-full">
+          <label id="subject-label" onClick={() => document.getElementById("subject")?.focus()} className={label}>
             Type de projet
           </label>
-          <select
+          <Select
             id="subject"
             name="subject"
-            style={selectArrowStyle}
-            className={`${fieldBase} ${fieldOk} cursor-pointer appearance-none pr-12`}
-          >
-            <option value="">Sélectionnez un type de projet</option>
-            {projectTypes.map((p) => (
-              <option key={p.value} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+            labelId="subject-label"
+            options={projectTypes}
+            placeholder="Sélectionnez…"
+            triggerClassName={`${fieldBase} ${fieldOk}`}
+          />
         </div>
       </div>
 
@@ -231,7 +218,7 @@ export function ContactForm() {
           disabled={pending}
           className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gold p-4 text-[1.05rem] font-bold text-navy transition-[background-color,transform] duration-200 ease-[ease] hover:bg-gold-light hover:[transform:translateY(-1px)] disabled:cursor-not-allowed disabled:opacity-70 disabled:[transform:none]"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <line x1="22" y1="2" x2="11" y2="13" />
             <polygon points="22,2 15,22 11,13 2,9 22,2" />
           </svg>
@@ -246,6 +233,32 @@ export function ContactForm() {
       >
         {statusText}
       </p>
+
+      {/* Other ways to reach us, for visitors who'd rather not fill in the form. */}
+      <div className="mt-7 border-t border-[#e0e0e0] pt-6 text-center">
+        <p className="text-[0.95rem] text-[#555]">Vous pouvez aussi nous joindre directement</p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5">
+          <a
+            href={site.phone.href}
+            className="flex items-center gap-2 text-[1.05rem] font-semibold text-navy transition-colors duration-300 hover:text-gold-dark"
+          >
+            <svg className="size-[1.125rem] shrink-0 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            {site.phone.display}
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            className="flex items-center gap-2 text-[0.95rem] font-medium text-[#333] transition-colors duration-300 hover:text-gold-dark"
+          >
+            <svg className="size-[1.125rem] shrink-0 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            {site.email}
+          </a>
+        </div>
+      </div>
     </form>
   );
 }

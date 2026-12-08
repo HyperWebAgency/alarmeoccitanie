@@ -29,7 +29,7 @@ export function PartnerLogos({ variant }: { variant: "desktop" | "mobile" }) {
         className={
           isMobile
             ? "mb-4 text-[0.9rem] font-semibold tracking-[1px] text-[#888] max-[601px]:mb-[0.8rem] max-[601px]:text-[0.8rem]"
-            : "mb-6 text-[0.85rem] font-semibold tracking-[2px] text-[#888]"
+            : "mb-6 text-[0.85rem] font-semibold tracking-[0.125rem] text-[#888]"
         }
       >
         PARTENAIRES DE CONFIANCE
@@ -49,7 +49,9 @@ export function PartnerLogos({ variant }: { variant: "desktop" | "mobile" }) {
             width={c.width}
             height={c.height}
             loading="lazy"
-            style={{ width: Math.round(c.width * scale), height: Math.round(c.height * scale) }}
+            // Shown bigger on big screens (rem): ask for a big enough file there, else it gets blurry.
+            sizes={`(min-width: 1537px) ${((c.width * scale) / 15.36).toFixed(2)}vw, ${Math.round(c.width * scale)}px`}
+            style={{ width: `${Math.round(c.width * scale) / 16}rem`, height: `${Math.round(c.height * scale) / 16}rem` }} // rem: grows with the site on big screens
             className="object-contain opacity-90 transition-[opacity,transform] duration-300 ease-[ease] hover:scale-105 hover:opacity-100"
           />
         ))}

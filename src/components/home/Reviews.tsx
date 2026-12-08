@@ -10,13 +10,13 @@ import { GoogleIcon } from "@/components/ui/GoogleIcon";
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
   return (
-    <svg width="46" height="16" viewBox="0 0 46 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="2.875rem" height="1rem" viewBox="0 0 46 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {direction === "left" ? <path d="M45 8H1M8 1 1 8l7 7" /> : <path d="M1 8h44M38 1l7 7-7 7" />}
     </svg>
   );
 }
 
-function Stars({ rating, className = "size-[22px] max-md:size-4" }: { rating: number; className?: string }) {
+function Stars({ rating, className = "size-[1.375rem] max-md:size-4" }: { rating: number; className?: string }) {
   return (
     <span className="flex gap-1 text-gold" aria-hidden="true">
       {Array.from({ length: 5 }, (_, i) => (
@@ -31,12 +31,12 @@ function Stars({ rating, className = "size-[22px] max-md:size-4" }: { rating: nu
 // Platform rating pill (Google, PagesJaunes…). Not a link: visitors stay on the site.
 function RatingBadge({ logo, value, label }: { logo: ReactNode; value: string; label: string }) {
   return (
-    <div className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-2.5 shadow-[0_4px_14px_rgba(14,34,56,0.06)]">
+    <div className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white px-4 py-2.5 shadow-[0_0.25rem_0.875rem_rgba(14,34,56,0.06)]">
       {logo}
       <span>
         <span className="flex items-center gap-1.5">
           <span className="text-[1.05rem] font-bold text-[#1a1a1a]">{value}</span>
-          <Stars rating={5} className="size-[14px]" />
+          <Stars rating={5} className="size-[0.875rem]" />
         </span>
         <span className="mt-0.5 block text-[0.8rem] text-[#666]">{label}</span>
       </span>
@@ -55,12 +55,12 @@ export function Reviews() {
 
   return (
     <section id="avis" aria-labelledby="avis-title" className="bg-white px-8 py-20 [line-height:normal] max-[769px]:px-4 max-[769px]:py-12">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,4fr)_minmax(0,6fr)] items-center gap-16 text-[#1a1a1a] max-[1001px]:grid-cols-1 max-[1001px]:gap-10 min-[1600px]:max-w-[1400px] min-[1600px]:gap-20 min-[2200px]:max-w-[1600px]">
+      <div className="mx-auto grid max-w-[75rem] grid-cols-[minmax(0,4fr)_minmax(0,6fr)] items-center gap-16 text-[#1a1a1a] max-[1001px]:grid-cols-1 max-[1001px]:gap-10">
         <div className="self-start">
-          <h2 id="avis-title" className="font-poppins text-[2.5rem] leading-[1.15] font-bold tracking-[-0.5px] text-[#1a1a1a] max-md:text-[1.75rem] min-[1600px]:text-[2.75rem]">
+          <h2 id="avis-title" className="font-poppins text-[2.5rem] leading-[1.15] font-bold tracking-[-0.5px] text-[#1a1a1a] max-md:text-[1.75rem]">
             Nos clients adorent ce que nous faisons
           </h2>
-          <p className="mt-5 max-w-[440px] text-[1rem] leading-[1.7] text-[#666] max-md:text-[0.95rem] min-[1600px]:max-w-[480px]">
+          <p className="mt-5 max-w-[27.5rem] text-[1rem] leading-[1.7] text-[#666] max-md:text-[0.95rem]">
             Particuliers et professionnels de Montpellier et de l&apos;Hérault nous confient leur alarme et leur
             vidéosurveillance. Découvrez leurs avis et rejoignez nos clients satisfaits.
           </p>
@@ -71,7 +71,7 @@ export function Reviews() {
               label={`+${site.rating.count} avis Google`}
             />
             <RatingBadge
-              logo={<Image src="/images/avis/pagesjaunes.svg" alt="PagesJaunes" width={28} height={28} className="size-7 shrink-0 rounded-[4px]" />}
+              logo={<Image src="/images/avis/pagesjaunes.svg" alt="PagesJaunes" width={28} sizes="(min-width: 1537px) 1.82vw, 28px" height={28} className="size-7 shrink-0 rounded-[0.25rem]" />}
               value={site.pagesJaunes.value}
               label={`${site.pagesJaunes.count} avis PagesJaunes`}
             />
@@ -79,18 +79,21 @@ export function Reviews() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={quoteHref}
-              className="inline-flex items-center gap-2.5 rounded-full bg-gold px-8 py-[0.9rem] font-semibold text-navy shadow-[0_4px_16px_rgba(200,153,47,0.25)] transition-[background,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-[0_6px_22px_rgba(200,153,47,0.35)]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-gold px-8 py-[0.9rem] font-semibold text-navy transition-[background,transform] duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
             >
               Demander un devis gratuit
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[18px]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[1.125rem]">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
             <a
               href={site.phone.href}
-              className="inline-flex items-center gap-2.5 rounded-full border-2 border-navy/20 px-8 py-[0.775rem] font-semibold text-navy transition-[background,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-navy/5"
+              // Green button (user, 2026-12-08), same green as the site's check marks. Navy text like the gold button:
+              // white on this green is too faint to read (2.8:1), navy passes (5.8:1). The 2px border keeps the
+              // same height as the gold button next to it.
+              className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#4CAF50] bg-[#4CAF50] px-8 py-[0.775rem] font-semibold text-navy transition-[background,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#66BB6A] hover:bg-[#66BB6A]"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[18px]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[1.125rem]">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
               Nous appeler
@@ -132,7 +135,7 @@ export function Reviews() {
                 aria-label={`Avis ${i + 1} sur ${count}`}
                 aria-hidden={i !== index}
                 inert={i !== index}
-                className={`flex flex-col rounded-[20px] bg-[#f6f7f9] px-12 py-12 ring-1 ring-black/[0.04] transition-opacity duration-500 [grid-area:1/1] max-md:p-6 min-[1600px]:px-14 min-[1600px]:py-14 ${
+                className={`flex flex-col rounded-[1.25rem] bg-[#f6f7f9] px-12 py-12 ring-1 ring-black/[0.04] transition-opacity duration-500 [grid-area:1/1] max-md:p-6 ${
                   i === index ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
               >
@@ -140,18 +143,19 @@ export function Reviews() {
                   <span aria-hidden="true" className="block h-[3.6rem] font-serif text-[7rem] leading-[0.9] font-bold text-gold max-md:h-10 max-md:text-[4.5rem]">
                     &ldquo;
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8rem] font-medium text-[#1a1a1a] shadow-[0_2px_8px_rgba(14,34,56,0.06)] ring-1 ring-black/[0.06] max-md:px-3 max-md:text-[0.72rem]">
+                  <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8rem] font-medium text-[#1a1a1a] shadow-[0_0.125rem_0.5rem_rgba(14,34,56,0.06)] ring-1 ring-black/[0.06] max-md:px-3 max-md:text-[0.72rem]">
                     <GoogleIcon className="size-4 shrink-0" />
                     Visible sur notre Google
                   </span>
                 </div>
-                <blockquote className="mt-7 flex-1 text-[1.4rem] leading-[1.6] whitespace-pre-line text-[#1a1a1a] max-md:text-[1.05rem] min-[1600px]:text-[1.55rem]">{r.text}</blockquote>
+                <blockquote className="mt-7 flex-1 text-[1.4rem] leading-[1.6] whitespace-pre-line text-[#1a1a1a] max-md:text-[1.05rem]">{r.text}</blockquote>
                 <figcaption className="mt-12 flex items-center justify-between gap-4 max-md:mt-7 max-md:flex-col max-md:items-start max-md:gap-3">
                   <span className="flex items-center gap-3">
                     <Image
                       src={r.photo}
                       alt={`Client ${site.name}`}
                       width={48}
+                      sizes="(min-width: 1537px) 3.12vw, 48px"
                       height={48}
                       className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white max-md:size-10"
                     />

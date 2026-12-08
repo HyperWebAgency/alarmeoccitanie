@@ -14,6 +14,8 @@ export const livePaths = new Set([
   "/mentions-legales",
   "/politique-confidentialite",
   "/conditions-generales",
+  // City pages hub (src/lib/villes.ts), linked in the footer.
+  "/zones-intervention",
 ]);
 
 export const isLive = (href: string) => livePaths.has(href);

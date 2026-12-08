@@ -21,17 +21,17 @@ export default function ContactPage() {
     <div className="[line-height:normal]">
       <DarkLogoOverlay />
 
-      <section className="flex min-h-screen w-full items-stretch bg-white pt-[100px] max-[969px]:min-h-0 max-[768px]:pt-14 max-[601px]:pt-[90px]">
+      <section className="flex min-h-screen w-full items-stretch bg-white pt-[6.25rem] max-[969px]:min-h-0 max-[768px]:pt-14 max-[601px]:pt-[5.625rem]">
         <div className="flex w-full max-[969px]:flex-col">
           {/* Left column — value proposition */}
-          <div className="flex w-1/2 items-center bg-white pt-16 pr-16 pb-20 pl-16 max-[1201px]:px-12 max-[1201px]:py-16 max-[969px]:w-full max-[969px]:px-8 max-[969px]:py-16 max-[601px]:px-6 max-[601px]:py-12">
+          <div className="flex w-1/2 items-center bg-white pt-16 pr-16 pb-20 pl-16 max-[1201px]:px-12 max-[1201px]:py-16 max-[969px]:w-full max-[969px]:px-8 max-[969px]:pt-16 max-[969px]:pb-0 max-[601px]:px-6 max-[601px]:pt-12">
             <ContactHero />
           </div>
 
           {/* Right column — contact form */}
           <div className="flex w-1/2 items-center justify-center bg-white pt-24 pr-12 pb-12 pl-12 max-[969px]:w-full max-[969px]:px-8 max-[969px]:pt-12 max-[969px]:pb-20 max-[601px]:px-6 max-[601px]:pt-8 max-[601px]:pb-16">
-            <div className="w-full max-w-[650px] min-[1600px]:max-w-[760px] min-[2200px]:max-w-[850px]">
-              <div className="relative rounded-[20px] border border-[#e0e0e0] bg-[#f8f9fa] p-12 shadow-[0_2px_10px_rgba(0,0,0,0.05)] max-[601px]:p-8 min-[1600px]:p-14">
+            <div className="w-full max-w-[40.625rem]">
+              <div className="relative rounded-[1.25rem] border border-gold/70 bg-[#f8f9fa] p-12 shadow-[0_0.125rem_0.625rem_rgba(0,0,0,0.05)] max-[601px]:p-8">
                 <ContactForm />
               </div>
 

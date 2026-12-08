@@ -26,7 +26,12 @@ const clients = [
 // The track holds 3 copies of the logos and slides by one copy per loop (seamless up to ~3300px wide).
 const copies = [0, 1, 2];
 
-const highlight = "rounded-[4px] bg-gold/25 px-2 py-[0.2rem] font-semibold text-navy";
+const highlight = "rounded-[0.25rem] bg-gold/25 px-2 py-[0.2rem] font-semibold text-navy";
+
+// Same fade-in + slide-up as the hero (Hero.tsx), continuing its sequence: title, text, list, review badge and
+// button, then this strip's line and its logos. Disabled for reduced motion.
+const fadeUp =
+  "[transform:translateY(1.875rem)] opacity-0 animate-hero-fade-in-up motion-reduce:[transform:none] motion-reduce:animate-none motion-reduce:opacity-100";
 
 export function TrustBar() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -53,14 +58,15 @@ export function TrustBar() {
       id="confiance"
       className="overflow-hidden bg-[#f8f9fa] px-8 py-6 text-center [line-height:normal] max-md:px-4 max-md:py-8"
     >
-      <p className="mb-4 text-[1.25rem] text-[#333] max-md:text-[1rem]">
+      <p className={`mb-4 text-[1.25rem] text-[#333] max-md:text-[1rem] ${fadeUp} [animation-delay:0.7s]`}>
         <span className="text-[1.4rem] font-bold max-md:text-[1.2rem]">+1000</span>{" "}
         <span className={highlight}>particuliers</span> et <span className={highlight}>professionnels</span> nous font
         confiance
       </p>
 
+      {/* The fade is on this wrapper, not on the track below: the track's transform is the scrolling animation. */}
       <div
-        className="relative w-full overflow-hidden"
+        className={`relative w-full overflow-hidden ${fadeUp} [animation-delay:0.8s]`}
         onMouseEnter={() => easeSpeedTo(0.25)}
         onMouseLeave={() => easeSpeedTo(1)}
       >
@@ -75,13 +81,15 @@ export function TrustBar() {
               className="flex shrink-0 gap-16 pr-16 max-md:gap-8 max-md:pr-8"
             >
               {clients.map((c) => (
-                <li key={c.src} className="flex h-[60px] min-w-[120px] shrink-0 items-center justify-center">
+                <li key={c.src} className="flex h-[3.75rem] min-w-[7.5rem] shrink-0 items-center justify-center">
                   <Image
                     src={c.src}
                     alt={`Logo ${c.name}, client ${site.name}`}
                     width={c.width}
                     height={c.height}
-                    style={{ width: c.width, height: c.height }}
+                    // Shown bigger on big screens (rem): ask for a big enough file there, else it gets blurry.
+                    sizes={`(min-width: 1537px) ${(c.width / 15.36).toFixed(2)}vw, ${c.width}px`}
+                    style={{ width: `${c.width / 16}rem`, height: `${c.height / 16}rem` }} // rem: grows with the site on big screens
                     className="object-contain opacity-85 transition-all duration-300 ease-[ease] hover:scale-105 hover:opacity-100"
                   />
                 </li>

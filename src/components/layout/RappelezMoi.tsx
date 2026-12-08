@@ -75,11 +75,11 @@ export function RappelezMoi() {
         aria-label="Être rappelé par un expert"
         aria-haspopup="dialog"
         onClick={openModal}
-        className="fixed top-1/2 right-0 z-[1200] flex [translate:0.25rem_-50%] cursor-pointer items-center gap-2 rounded-[10px_0_0_10px] bg-gold [padding:1.1rem_0.8rem_1.1rem_0.55rem] text-[0.8rem] font-bold tracking-[1.5px] text-navy uppercase [line-height:normal] shadow-[-2px_2px_12px_rgba(0,0,0,0.2)] transition-[background-color,translate] duration-250 ease-[ease] [writing-mode:vertical-rl] [text-orientation:mixed] [-webkit-tap-highlight-color:transparent] hover:bg-gold-light hover:[translate:0_-50%] max-md:gap-1.5 max-md:rounded-[8px_0_0_8px] max-md:[padding:0.55rem_0.6rem_0.55rem_0.375rem] max-md:text-[0.625rem] max-md:tracking-[0.6px] max-md:[translate:0.225rem_-50%] max-md:hover:[translate:0_-50%]"
+        className="fixed top-1/2 right-0 z-[1200] flex animate-tab-slide-in motion-reduce:animate-none [translate:0.25rem_-50%] cursor-pointer items-center gap-2 rounded-[0.625rem_0_0_0.625rem] bg-gold [padding:1.1rem_0.8rem_1.1rem_0.55rem] text-[0.8rem] font-bold tracking-[0.09375rem] text-navy uppercase [line-height:normal] transition-[background-color,translate] duration-250 ease-[ease] [writing-mode:vertical-rl] [text-orientation:mixed] [-webkit-tap-highlight-color:transparent] hover:bg-gold-light hover:[translate:0_-50%] max-md:gap-1.5 max-md:rounded-[0.5rem_0_0_0.5rem] max-md:[padding:0.55rem_0.6rem_0.55rem_0.375rem] max-md:text-[0.625rem] max-md:tracking-[0.6px] max-md:[translate:0.225rem_-50%] max-md:hover:[translate:0_-50%]"
       >
         <svg
-          width="16"
-          height="16"
+          width="1rem"
+          height="1rem"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -108,8 +108,8 @@ export function RappelezMoi() {
         <div
           ref={modalRef}
           tabIndex={-1}
-          className={`relative max-h-[calc(100vh-3rem)] w-full max-w-[420px] overflow-y-auto rounded-[20px] bg-white px-8 pt-10 pb-8 shadow-[0_20px_60px_rgba(0,0,0,0.3)] outline-none transition-transform duration-250 ease-[ease] max-md:max-h-[calc(100dvh-1.5rem)] max-md:rounded-2xl max-md:px-[1.2rem] max-md:pt-[1.4rem] max-md:pb-[1.2rem] ${
-            open ? "[transform:translateY(0)_scale(1)]" : "[transform:translateY(20px)_scale(0.97)]"
+          className={`relative max-h-[calc(100vh-3rem)] w-full max-w-[26.25rem] overflow-y-auto rounded-[1.25rem] bg-white px-8 pt-10 pb-8 shadow-[0_1.25rem_3.75rem_rgba(0,0,0,0.3)] outline-none transition-transform duration-250 ease-[ease] max-md:max-h-[calc(100dvh-1.5rem)] max-md:rounded-2xl max-md:px-[1.2rem] max-md:pt-[1.4rem] max-md:pb-[1.2rem] ${
+            open ? "[transform:translateY(0)_scale(1)]" : "[transform:translateY(1.25rem)_scale(0.97)]"
           }`}
         >
           <button
@@ -124,8 +124,8 @@ export function RappelezMoi() {
           {state.status === "success" ? (
             <div className="py-4 text-center">
               <svg
-                width="56"
-                height="56"
+                width="3.5rem"
+                height="3.5rem"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#4CAF50"
@@ -152,8 +152,8 @@ export function RappelezMoi() {
                 alt={site.name}
                 width={800}
                 height={276}
-                sizes="140px"
-                className="mx-auto mb-[1.2rem] block h-12 w-auto max-md:mb-[0.7rem] max-md:h-[34px]"
+                sizes="(min-width: 1537px) 9.2vw, 140px"
+                className="mx-auto mb-[1.2rem] block h-12 w-auto max-md:mb-[0.7rem] max-md:h-[2.125rem]"
               />
               {/* Not a heading: this popup sits in every page's HTML before the page's <h1>.
                   Screen readers still announce it as the dialog's title (aria-labelledby). */}

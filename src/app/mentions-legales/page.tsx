@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 // Copied from the old site's mentions-legales.html — only the company identity and the host differ.
 export default function MentionsLegales() {
   return (
-    <LegalPage eyebrow="Informations légales" title="Mentions Légales" breadcrumb="Mentions légales">
+    <LegalPage title="Mentions Légales" breadcrumb="Mentions légales">
       <p>
         Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance en l&apos;économie
         numérique, il est précisé aux utilisateurs du site {siteDomain} l&apos;identité des différents intervenants dans

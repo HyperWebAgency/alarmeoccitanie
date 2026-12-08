@@ -26,13 +26,11 @@ const content = [
 
 // Shared page structure of the old site's legal pages: white title band + 820px text column + back button.
 export function LegalPage({
-  eyebrow,
   title,
   breadcrumb,
   children,
 }: {
-  eyebrow: string;
-  title: string;
+  title: ReactNode;
   breadcrumb: string;
   children: ReactNode;
 }) {
@@ -40,26 +38,23 @@ export function LegalPage({
     <div className="leading-[1.65] text-[#333]">
       <DarkLogoOverlay />
 
-      <section className="border-b border-[#eee] px-[1.2rem] pt-[5.5rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-28 min-[769px]:pb-8">
-        <span className="mb-[0.6rem] inline-block text-[0.75rem] font-semibold tracking-[3px] text-gold-dark uppercase">
-          {eyebrow}
-        </span>
-        <h1 className="text-[1.8rem] leading-[1.15] font-bold text-[#1a1a1a] min-[769px]:text-[2.4rem]">{title}</h1>
+      <section className="border-b border-[#eee] px-[1.2rem] pt-[7rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-[8.5rem] min-[769px]:pb-8">
+        <h1 className="text-[1.8rem] leading-[1.15] font-bold text-balance text-[#1a1a1a] min-[769px]:text-[2.4rem]">{title}</h1>
         <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: breadcrumb }]} className="mt-3 [&_ol]:justify-center" />
       </section>
 
       <main
-        className={`mx-auto max-w-[820px] px-[1.3rem] pt-10 pb-16 min-[769px]:px-8 min-[769px]:pt-16 min-[769px]:pb-20 ${content}`}
+        className={`mx-auto max-w-[51.25rem] px-[1.3rem] pt-10 pb-16 min-[769px]:px-8 min-[769px]:pt-16 min-[769px]:pb-20 ${content}`}
       >
         {children}
 
         <Link
           href="/"
-          className="mt-10 inline-flex items-center gap-2 rounded-[50px] bg-gold px-[1.8rem] py-[0.85rem] text-[0.95rem] font-bold text-navy transition-all duration-[250ms] ease-[ease] hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-[0_6px_20px_rgba(200,153,47,0.35)]"
+          className="mt-10 inline-flex items-center gap-2 rounded-[3.125rem] bg-gold px-[1.8rem] py-[0.85rem] text-[0.95rem] font-bold text-navy transition-all duration-[250ms] ease-[ease] hover:-translate-y-0.5 hover:bg-gold-light"
         >
           <svg
-            width="18"
-            height="18"
+            width="1.125rem"
+            height="1.125rem"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

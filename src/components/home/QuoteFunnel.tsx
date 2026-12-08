@@ -136,7 +136,9 @@ export function QuoteFunnel() {
     if (!moved.current) return;
     titleRef.current?.focus({ preventScroll: true });
     const top = cardRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 90) window.scrollBy({ top: top - 110, behavior: "smooth" });
+    // The navbar grows with the root font size on big screens (globals.css), so these offsets do too.
+    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    if (top < 90 * scale) window.scrollBy({ top: top - 110 * scale, behavior: "smooth" });
   }, [step, done]);
 
   // Fetch all card icons once the page is idle: the funnel is far down the page, so they're ready in time.
@@ -174,7 +176,7 @@ export function QuoteFunnel() {
   };
 
   // Same 240px cards everywhere: the container width just fits 2, 3 (6 options) or 4 per row.
-  const cardWidth = done || isContact || options.length <= 2 ? "max-w-[620px]" : options.length === 6 ? "max-w-[860px]" : "max-w-[1120px]";
+  const cardWidth = done || isContact || options.length <= 2 ? "max-w-[38.75rem]" : options.length === 6 ? "max-w-[53.75rem]" : "max-w-[70rem]";
 
   const backButton = (
     <div className="mt-10 flex justify-center max-md:mt-7">
@@ -190,7 +192,7 @@ export function QuoteFunnel() {
 
   return (
     <section id="devis" aria-labelledby="devis-title" className="scroll-mt-32 bg-white px-8 py-20 [line-height:normal] max-[769px]:px-4 max-[769px]:py-12">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[75rem]">
         <h2
           id="devis-title"
           className="text-center font-poppins text-[3.2rem] leading-[1.15] font-bold tracking-[-0.5px] text-[#1a1a1a] max-md:text-[1.9rem]"
@@ -199,7 +201,7 @@ export function QuoteFunnel() {
           <br className="max-md:hidden" /> en moins d&apos;une minute
         </h2>
 
-        <div className="relative mx-auto mt-12 flex max-w-[620px] items-center gap-4 max-md:mt-8">
+        <div className="relative mx-auto mt-12 flex max-w-[38.75rem] items-center gap-4 max-md:mt-8">
           <span className="shrink-0 text-[0.95rem] font-medium text-gold-dark">Étape {step + 1}</span>
           <div
             role="progressbar"
@@ -224,7 +226,7 @@ export function QuoteFunnel() {
 
         <div
           ref={cardRef}
-          className={`mx-auto mt-8 rounded-[28px] bg-[#f6f7f9] px-12 py-12 ring-1 ring-black/[0.04] max-md:rounded-[22px] max-md:px-5 max-md:py-8 ${cardWidth}`}
+          className={`mx-auto mt-8 rounded-[1.75rem] bg-[#f6f7f9] px-12 py-12 ring-1 ring-black/[0.04] max-md:rounded-[1.375rem] max-md:px-5 max-md:py-8 ${cardWidth}`}
         >
           <div key={done ? "done" : step} className="animate-funnel-step motion-reduce:animate-none">
             {done ? (
@@ -252,7 +254,7 @@ export function QuoteFunnel() {
                 </h3>
                 <p className="mt-2 text-center text-[0.95rem] text-[#666]">Un expert vous rappelle avec votre devis gratuit.</p>
                 <OpenStatusBadge status={openStatus} className="mt-5 max-md:mt-4" />
-                <div className="mx-auto mt-7 max-w-[420px] max-md:mt-5">
+                <div className="mx-auto mt-7 max-w-[26.25rem] max-md:mt-5">
                   <CallbackFormFields
                     form={form}
                     besoinRequired={false}
@@ -268,7 +270,7 @@ export function QuoteFunnel() {
                 </h3>
 
                 <div
-                  className={`mt-10 grid justify-center gap-5 transition-opacity duration-300 [grid-template-columns:repeat(auto-fit,240px)] max-md:mt-6 max-md:grid-cols-2 max-md:gap-3 ${
+                  className={`mt-10 grid justify-center gap-5 transition-opacity duration-300 [grid-template-columns:repeat(auto-fit,15rem)] max-md:mt-6 max-md:grid-cols-2 max-md:gap-3 ${
                     iconsReady ? "opacity-100" : "opacity-0"
                   }`}
                 >
@@ -280,7 +282,7 @@ export function QuoteFunnel() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => choose(current.id, o)}
-                        className={`flex min-h-[190px] cursor-pointer flex-col items-center justify-center gap-4 rounded-[24px] border-2 bg-white px-5 py-8 text-center ring-1 ring-black/[0.05] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(14,34,56,0.08)] max-md:min-h-[150px] max-md:gap-3 max-md:px-3 max-md:py-6 ${
+                        className={`flex min-h-[11.875rem] cursor-pointer flex-col items-center justify-center gap-4 rounded-[1.5rem] border-2 bg-white px-5 py-8 text-center ring-1 ring-black/[0.05] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 max-md:min-h-[9.375rem] max-md:gap-3 max-md:px-3 max-md:py-6 ${
                           selected ? "border-navy" : "border-transparent hover:border-navy/30"
                         }`}
                       >

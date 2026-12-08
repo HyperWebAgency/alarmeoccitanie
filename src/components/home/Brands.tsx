@@ -39,7 +39,7 @@ function LogoColumn({ logos, direction }: { logos: Logo[]; direction: "up" | "do
   const scrollClass = direction === "up" ? "animate-brands-scroll-up" : "animate-brands-scroll-down";
 
   return (
-    <div className="h-[500px] shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] max-[1001px]:h-[350px] max-[1001px]:flex-[1_1_calc(50%-0.5rem)]">
+    <div className="h-[31.25rem] shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] max-[1001px]:h-[21.875rem] max-[1001px]:flex-[1_1_calc(50%-0.5rem)]">
       <div
         className={`flex flex-col gap-6 ${scrollClass} hover:[animation-play-state:paused] motion-reduce:animate-none`}
       >
@@ -47,15 +47,16 @@ function LogoColumn({ logos, direction }: { logos: Logo[]; direction: "up" | "do
           logos.map((logo) => (
             <div
               key={`${set}-${logo.src}`}
-              className="flex min-h-[70px] min-w-[220px] items-center justify-center rounded-xl bg-white px-10 py-6 shadow-[0_2px_10px_rgba(0,0,0,0.06)] max-[1001px]:min-h-[55px] max-[1001px]:min-w-[150px] max-[1001px]:px-6 max-[1001px]:py-4"
+              className="flex min-h-[4.375rem] min-w-[13.75rem] items-center justify-center rounded-xl bg-white px-10 py-6 shadow-[0_0.125rem_0.625rem_rgba(0,0,0,0.06)] max-[1001px]:min-h-[3.4375rem] max-[1001px]:min-w-[9.375rem] max-[1001px]:px-6 max-[1001px]:py-4"
             >
               <Image
                 src={logo.src}
                 alt={logo.alt}
                 aria-hidden={set > 0 || undefined}
                 width={logo.width}
+                sizes={`(min-width: 1537px) ${(logo.width / 15.36).toFixed(2)}vw, ${logo.width}px`}
                 height={logo.height}
-                className="h-10 w-auto max-w-40 object-contain max-[1001px]:h-[30px] max-[1001px]:max-w-[120px]"
+                className="h-10 w-auto max-w-40 object-contain max-[1001px]:h-[1.875rem] max-[1001px]:max-w-[7.5rem]"
               />
             </div>
           )),
@@ -71,15 +72,12 @@ function LogoColumn({ logos, direction }: { logos: Logo[]; direction: "up" | "do
 export function Brands() {
   return (
     <section className="bg-white px-16 py-20 [line-height:normal] max-[1001px]:px-6 max-[1001px]:py-12">
-      <div className="mx-auto flex max-w-[1200px] items-center gap-16 max-[1001px]:flex-wrap max-[1001px]:justify-center max-[1001px]:gap-x-4 max-[1001px]:gap-y-8 max-[1001px]:text-center min-[1600px]:max-w-[1400px] min-[1600px]:gap-20 min-[2200px]:max-w-[1600px]">
+      <div className="mx-auto flex max-w-[75rem] items-center gap-16 max-[1001px]:flex-wrap max-[1001px]:justify-center max-[1001px]:gap-x-4 max-[1001px]:gap-y-8 max-[1001px]:text-center">
         <LogoColumn logos={columnUp} direction="up" />
 
         {/* Desktop: the copy sits in the upper part of the column instead of its vertical middle. */}
-        <div className="min-w-[280px] flex-1 self-start pt-6 text-center max-[1001px]:order-[-1] max-[1001px]:self-auto max-[1001px]:pt-0 max-[1001px]:min-w-0 max-[1001px]:flex-[1_1_100%]">
-          <span className="mb-3 block text-[0.75rem] font-bold tracking-[2px] text-gold-dark uppercase">
-            NOS PARTENAIRES
-          </span>
-          <h2 className="mb-6 font-poppins text-[2.2rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] max-[1001px]:text-[1.5rem] min-[1600px]:text-[2.5rem]">
+        <div className="min-w-[17.5rem] flex-1 self-start pt-6 text-center max-[1001px]:order-[-1] max-[1001px]:self-auto max-[1001px]:pt-0 max-[1001px]:min-w-0 max-[1001px]:flex-[1_1_100%]">
+          <h2 className="mb-6 font-poppins text-[2.2rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] max-[1001px]:text-[1.5rem]">
             Les marques qu&apos;on <span className="font-bold text-gold-dark">maîtrise</span>
           </h2>
           <p className="text-[0.95rem] leading-[1.7] text-[#666]">

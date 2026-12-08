@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Fragment } from "react";
 import { isLive, quoteHref, serviceLinks } from "@/lib/navigation";
+import { zonesHref } from "@/lib/villes";
 
 // zozo's footer links to its own service pages by a fixed href; we resolve the matching
 // route from the shared navigation data instead of duplicating the paths here.
@@ -22,6 +23,7 @@ const navColumns = [
   [
     { href: "/blog", label: "Blog" },
     { href: "/faq", label: "FAQ" },
+    { href: zonesHref, label: "Zones d'intervention" },
     { href: "/contact", label: "Contact" },
   ],
 ].map((column) => column.filter((l) => isLive(l.href)));
@@ -43,7 +45,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#e0e0e0] bg-white px-8 pt-16 pb-8 [line-height:normal] max-[769px]:px-6 max-[769px]:pt-12 max-[769px]:pb-6">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_1fr_1.2fr] gap-16 max-[769px]:grid-cols-1 max-[769px]:gap-12 min-[1600px]:max-w-[1600px] min-[2200px]:max-w-[1800px]">
+      <div className="mx-auto grid max-w-[87.5rem] grid-cols-[1fr_1fr_1.2fr] gap-16 max-[769px]:grid-cols-1 max-[769px]:gap-12">
         {/* Left column: company info */}
         <div className="flex flex-col gap-6">
           <Image
@@ -51,8 +53,8 @@ export function Footer() {
             alt={`${site.name} vidéosurveillance Montpellier`}
             width={800}
             height={276}
-            sizes="150px"
-            className="h-[50px] w-auto self-start object-contain max-[769px]:h-[45px]"
+            sizes="(min-width: 1537px) 9.8vw, 150px"
+            className="h-[3.125rem] w-auto self-start object-contain max-[769px]:h-[2.8125rem]"
           />
           <p className="m-0 text-[0.95rem] leading-[1.6] text-[#666] max-[769px]:text-[0.9rem]">
             Votre expert en vidéosurveillance et sécurité à Montpellier. Plus de 1000 installations réussies depuis
@@ -83,9 +85,9 @@ export function Footer() {
 
           <Link
             href={quoteHref}
-            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-[1.6rem] py-[0.8rem] text-[0.9rem] font-semibold text-navy shadow-[0_4px_14px_rgba(200,153,47,0.25)] transition-[background,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-[0_6px_20px_rgba(200,153,47,0.35)]"
+            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-[1.6rem] py-[0.8rem] text-[0.9rem] font-semibold text-navy transition-[background,transform] duration-300 hover:-translate-y-0.5 hover:bg-gold-light"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="size-[18px] shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="size-[1.125rem] shrink-0">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
             Demander un devis gratuit
@@ -123,7 +125,7 @@ export function Footer() {
         {/* Right column: map */}
         <div className="flex flex-col gap-4">
           <h3 className={titleClass}>Notre localisation</h3>
-          <div className="overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+          <div className="overflow-hidden rounded-xl shadow-[0_0.25rem_0.75rem_rgba(0,0,0,0.1)]">
             <iframe
               src={site.google.mapEmbed}
               width="100%"
@@ -132,7 +134,7 @@ export function Footer() {
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
               title={`Localisation ${site.name} à Castelnau-le-Lez`}
-              className="block h-[300px] w-full rounded-xl border-0 max-[769px]:h-[250px]"
+              className="block h-[18.75rem] w-full rounded-xl border-0 max-[769px]:h-[15.625rem]"
             />
           </div>
           {/* Opens the Google Maps itinerary to the address. */}
@@ -153,7 +155,7 @@ export function Footer() {
 
       {/* Footer bottom */}
       <div className="mt-12 border-t border-[#e0e0e0] pt-8">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 max-[769px]:flex-col max-[769px]:gap-3 max-[769px]:text-center min-[1600px]:max-w-[1600px] min-[2200px]:max-w-[1800px]">
+        <div className="mx-auto flex max-w-[87.5rem] flex-wrap items-center justify-between gap-4 max-[769px]:flex-col max-[769px]:gap-3 max-[769px]:text-center">
           <p className="m-0 text-[0.85rem] text-[#666]">
             &copy; {year} {site.name}. Tous droits réservés.
             <span aria-hidden="true" className="mx-2 text-[#d0d0d0] max-[769px]:hidden">
