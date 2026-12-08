@@ -164,7 +164,8 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
                       className="size-full object-contain"
                     />
                   </div>
-                  <p className="mt-3 text-[0.95rem] leading-[1.35] font-semibold text-[#1a1a1a]">{product.name}</p>
+                  {/* Centred under its picture (user, 2026-12-09): the pictures sit in the middle of their column. */}
+                  <p className="mt-3 text-center text-[0.95rem] leading-[1.35] font-semibold text-[#1a1a1a]">{product.name}</p>
                 </li>
               ))}
             </ul>

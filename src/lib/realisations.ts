@@ -55,6 +55,7 @@ const brands = {
 // Product catalogue for the project pages. Pictures: official Dahua / Ajax product images (transparent
 // background, white versions), trimmed and converted to WebP in public/images/produits. To add a product, add
 // its picture there and an entry here, then list it in the project's `products`.
+// Titles carry no « Ajax » (user, 2026-12-09: brand removed from the product titles; « Dahua » stays).
 const products = {
   dahuaHfw2449: {
     name: "Caméra extérieure Dahua 4 MP", // IPC-HFW2449S-S-IL
@@ -66,7 +67,7 @@ const products = {
     },
   },
   ajaxStreetSiren: {
-    name: "Sirène extérieure Ajax", // StreetSiren
+    name: "Sirène extérieure", // StreetSiren
     image: {
       src: "/images/produits/sirene-exterieure-ajax-streetsiren.webp",
       alt: "Sirène d'alarme extérieure Ajax blanche",
@@ -75,7 +76,7 @@ const products = {
     },
   },
   ajaxDoorProtect: {
-    name: "Détecteur d'ouverture Ajax", // DoorProtect
+    name: "Détecteur d'ouverture", // DoorProtect
     image: {
       src: "/images/produits/detecteur-ouverture-ajax-doorprotect.webp",
       alt: "Détecteur d'ouverture de porte Ajax blanc",
@@ -84,7 +85,7 @@ const products = {
     },
   },
   ajaxMotionProtect: {
-    name: "Détecteur de mouvement Ajax", // MotionProtect
+    name: "Détecteur de mouvement", // MotionProtect
     image: {
       src: "/images/produits/detecteur-mouvement-ajax-motionprotect.webp",
       alt: "Détecteur de mouvement Ajax blanc",
@@ -94,7 +95,7 @@ const products = {
   },
   // Hub (4G) — the standard hub, not Hub 2 (user, 2026-12-08). Picture from Ajax's Hub page (same casing).
   ajaxHub4g: {
-    name: "Centrale d'alarme Ajax 4G",
+    name: "Centrale d'alarme 4G",
     image: {
       src: "/images/produits/centrale-ajax-hub-4g.webp",
       alt: "Centrale d'alarme Ajax 4G blanche",
@@ -104,7 +105,7 @@ const products = {
   },
   // KeyPad (standard indoor keypad — model to confirm).
   ajaxKeypad: {
-    name: "Clavier intérieur Ajax",
+    name: "Clavier intérieur",
     image: {
       src: "/images/produits/clavier-interieur-ajax-keypad.webp",
       alt: "Clavier d'alarme intérieur Ajax blanc",
@@ -113,12 +114,79 @@ const products = {
     },
   },
   ajaxHomeSiren: {
-    name: "Sirène intérieure Ajax", // HomeSiren
+    name: "Sirène intérieure", // HomeSiren
     image: {
       src: "/images/produits/sirene-interieure-ajax-homesiren.webp",
       alt: "Sirène d'alarme intérieure Ajax blanche",
       width: 440,
       height: 441,
+    },
+  },
+  // IPC-HDW3449 (model given by the user for Montbazin, 2026-12-09). Picture: Dahua's render of the HDW3449
+  // turret (smart dual light version) — the exact variant wasn't given.
+  dahuaHdw3449: {
+    name: "Caméra tourelle Dahua 4 MP",
+    image: {
+      src: "/images/produits/camera-tourelle-dahua-ipc-hdw3449.webp",
+      alt: "Caméra de surveillance tourelle Dahua 4 MP blanche",
+      width: 800,
+      height: 784,
+    },
+  },
+  // Mauguio's turret camera: the user gave no model, so no megapixels in the name. Same picture as above.
+  dahuaTurret: {
+    name: "Caméra tourelle Dahua",
+    image: {
+      src: "/images/produits/camera-tourelle-dahua-ipc-hdw3449.webp",
+      alt: "Caméra de surveillance tourelle Dahua blanche",
+      width: 800,
+      height: 784,
+    },
+  },
+  ajaxSpaceControl: {
+    name: "Télécommande", // SpaceControl
+    image: {
+      src: "/images/produits/telecommande-ajax-spacecontrol.webp",
+      alt: "Télécommande d'alarme Ajax blanche",
+      width: 291,
+      height: 512,
+    },
+  },
+  ajaxMotionCamOutdoor: {
+    name: "Détecteur de mouvement extérieur avec prise de photo", // MotionCam Outdoor
+    image: {
+      src: "/images/produits/detecteur-mouvement-exterieur-photo-ajax-motioncam-outdoor.webp",
+      alt: "Détecteur de mouvement extérieur Ajax blanc avec prise de photo",
+      width: 339,
+      height: 760,
+    },
+  },
+  ajaxStreetSirenBlack: {
+    name: "Sirène extérieure noire", // StreetSiren, black
+    image: {
+      src: "/images/produits/sirene-exterieure-ajax-streetsiren-noire.webp",
+      alt: "Sirène d'alarme extérieure Ajax noire",
+      width: 545,
+      height: 545,
+    },
+  },
+  // Hub 2 (4G) — Montbazin (user, 2026-12-09). Same title as the other hub: no model references on the site.
+  ajaxHub2: {
+    name: "Centrale d'alarme 4G",
+    image: {
+      src: "/images/produits/centrale-ajax-hub-2-4g.webp",
+      alt: "Centrale d'alarme Ajax 4G blanche",
+      width: 449,
+      height: 449,
+    },
+  },
+  ajaxRex2: {
+    name: "Répéteur de signal", // ReX 2
+    image: {
+      src: "/images/produits/repeteur-signal-ajax-rex-2.webp",
+      alt: "Répéteur de signal radio Ajax blanc",
+      width: 449,
+      height: 449,
     },
   },
 } satisfies Record<string, Product>;
@@ -338,6 +406,19 @@ const allRealisations: Realisation[] = [
         },
       ],
       brands: [brands.dahua, brands.ajax],
+      // User's list (2026-12-09, in two messages): the outdoor camera is an HDW3449; Hub 2 4G, motion detector,
+      // door contacts, outdoor motion detector with photo capture, a white outdoor siren, a black outdoor siren
+      // and a ReX 2 repeater.
+      products: [
+        products.dahuaHdw3449,
+        products.ajaxHub2,
+        products.ajaxMotionProtect,
+        products.ajaxDoorProtect,
+        products.ajaxMotionCamOutdoor,
+        products.ajaxStreetSiren,
+        products.ajaxStreetSirenBlack,
+        products.ajaxRex2,
+      ],
       photos: [
         {
           src: "/images/realisations/installation-cameras-dahua-alarme-ajax-villa-montbazin/sirene-exterieure-ajax-mur-pierre-villa-montbazin.webp",
@@ -641,6 +722,19 @@ const allRealisations: Realisation[] = [
         },
       ],
       brands: [brands.dahua, brands.ajax],
+      // User's list (2026-12-09): turret camera, motion detector, Ajax keypad, door contact, sirens, remote
+      // control, "etc.". The hub is my addition for that "etc." (whether it is the 4G one is NOT confirmed),
+      // and « sirens » is read as outdoor + indoor.
+      products: [
+        products.dahuaTurret,
+        products.ajaxHub4g,
+        products.ajaxKeypad,
+        products.ajaxMotionProtect,
+        products.ajaxDoorProtect,
+        products.ajaxStreetSiren,
+        products.ajaxHomeSiren,
+        products.ajaxSpaceControl,
+      ],
       photos: [
         {
           src: "/images/realisations/installation-camera-alarme-maison-mauguio/detecteur-ouverture-ajax-porte-maison-mauguio.webp",
