@@ -125,6 +125,100 @@ const products = {
 
 const allRealisations: Realisation[] = [
   {
+    slug: "installation-alarme-maison-saint-gely-du-fesc",
+    // Only on /realisations: the homepage keeps its 6 projects (see the Mauguio entry).
+    homepage: false,
+    title: "Remplacement d'une alarme de 12 ans dans une maison à Saint-Gély-du-Fesc",
+    tags: ["Alarme"],
+    year: "2026",
+    city: "Saint-Gély-du-Fesc",
+    location: "Saint-Gély-du-Fesc (34 - Hérault)",
+    image: {
+      src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/sirene-exterieure-alarme-occitanie-facade-maison-saint-gely-du-fesc.webp",
+      alt: "Sirène extérieure d'alarme au logo Alarme Occitanie, fixée sous la gouttière sur la façade d'une maison à Saint-Gély-du-Fesc (Hérault)",
+      width: 1536,
+      height: 2048,
+    },
+    // Facts from the user (2026-12-08): the owner (a woman) wanted to secure her house with a system without
+    // subscription, on a very tight budget; we replaced her whole 12-year-old Cooper Security alarm: 3 motion
+    // detectors, several opening contacts on the windows, an indoor and an outdoor siren, a keypad and a remote
+    // control, plus arming/disarming from the phone.
+    // The two siren photos were retouched at the user's request (2026-12-08): the old « ZOZO sécurité » marking
+    // on the devices is replaced by the Alarme Occitanie logo (originals: IMG_3305 / IMG_3308).
+    // ⚠️ The new system's brand is NOT confirmed (dictated as "IT system", "our exclusive brand partner"; the
+    // photos look like Dahua's alarm range). Until the user confirms it: no brand in the copy, `brands` empty,
+    // no `products`. Then add the brand to the title, intro, alts and `brands`, and the "partenaire exclusif" claim.
+    page: {
+      metaTitle: "Installation alarme maison à Saint-Gély-du-Fesc | Alarme Occitanie",
+      metaDescription:
+        "Réalisation à Saint-Gély-du-Fesc (34) : remplacement d'une alarme de 12 ans par un système sans abonnement, avec détecteurs, sirènes, clavier et télécommande.",
+      client: "Particulier",
+      intro:
+        "Remplacement complet d'une alarme vieille de 12 ans dans une maison à Saint-Gély-du-Fesc. Le nouveau système, sans abonnement, sécurise chaque recoin de la maison : 3 détecteurs de mouvement, des détecteurs d'ouverture sur les fenêtres, une sirène intérieure et une sirène extérieure.",
+      besoin:
+        "La propriétaire de cette maison à Saint-Gély-du-Fesc souhaitait sécuriser son domicile. Son alarme, de marque Cooper Security, datait de 12 ans. Elle voulait un système sans abonnement, avec un budget très serré : nous avons adapté notre proposition à ce budget, avec le matériel d'une très bonne marque.",
+      intervention: [
+        "Remplacement complet de l'ancienne alarme Cooper Security, installée 12 ans plus tôt.",
+        "Pose de 3 détecteurs de mouvement, pour sécuriser chaque recoin de la maison.",
+        "Détecteurs d'ouverture sur les fenêtres.",
+        "Sirène intérieure et sirène extérieure, pour la dissuasion.",
+        "Clavier et télécommande pour armer et désarmer l'alarme.",
+        "Armement et désarmement de l'alarme depuis le téléphone.",
+        "Système sans abonnement, adapté au budget de la cliente.",
+      ],
+      faq: [
+        {
+          question: "Peut-on remplacer une ancienne alarme par un système récent ?",
+          answer:
+            "Oui. À Saint-Gély-du-Fesc, nous avons remplacé entièrement une alarme Cooper Security installée 12 ans plus tôt : 3 détecteurs de mouvement, des détecteurs d'ouverture sur les fenêtres, une sirène intérieure, une sirène extérieure, un clavier et une télécommande.",
+        },
+        {
+          question: "Peut-on avoir une alarme sans abonnement avec un budget serré ?",
+          answer:
+            "Oui. La propriétaire de cette maison à Saint-Gély-du-Fesc voulait un système sans abonnement et disposait d'un budget très serré. Nous avons adapté l'installation à ce budget, tout en sécurisant chaque recoin de la maison.",
+        },
+        {
+          question: "Comment arme-t-on et désarme-t-on l'alarme au quotidien ?",
+          answer:
+            "De trois façons dans cette maison de Saint-Gély-du-Fesc : avec le clavier, avec la télécommande, ou directement depuis le téléphone.",
+        },
+      ],
+      brands: [],
+      photos: [
+        {
+          src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/clavier-alarme-maison-saint-gely-du-fesc.webp",
+          alt: "Clavier tactile de l'alarme fixé au mur, pour armer et désarmer le système, dans une maison à Saint-Gély-du-Fesc",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/detecteur-mouvement-alarme-angle-piece-saint-gely-du-fesc.webp",
+          alt: "Détecteur de mouvement posé sous le plafond, dans l'angle d'une pièce d'une maison à Saint-Gély-du-Fesc",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/detecteur-ouverture-fenetre-alarme-maison-saint-gely-du-fesc.webp",
+          alt: "Détecteur d'ouverture posé sur le montant d'une fenêtre, dans une maison à Saint-Gély-du-Fesc",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/sirene-interieure-alarme-occitanie-maison-saint-gely-du-fesc.webp",
+          alt: "Sirène intérieure d'alarme au logo Alarme Occitanie, fixée en hauteur sur un mur d'une maison à Saint-Gély-du-Fesc",
+          width: 1536,
+          height: 2046,
+        },
+        {
+          src: "/images/realisations/installation-alarme-maison-saint-gely-du-fesc/detecteur-mouvement-alarme-salon-saint-gely-du-fesc.webp",
+          alt: "Détecteur de mouvement posé en hauteur dans l'angle d'un salon, au-dessus d'un cadre doré, à Saint-Gély-du-Fesc",
+          width: 1536,
+          height: 2048,
+        },
+      ],
+    },
+  },
+  {
     slug: "installation-videosurveillance-primeur-montpellier",
     title: "3 caméras Dahua 4 MP pour un primeur de fruits à Montpellier",
     tags: ["Vidéosurveillance"],

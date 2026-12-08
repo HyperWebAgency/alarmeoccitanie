@@ -36,8 +36,12 @@ function HeroTitle({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, cut)}
-      <br className="max-md:hidden" /> à{"\u00A0"}
-      {text.slice(cut + 3)}
+      <br className="max-md:hidden" />{" "}
+      {/* « à <Ville> » stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen. */}
+      <span className="whitespace-nowrap">
+        à{"\u00A0"}
+        {text.slice(cut + 3)}
+      </span>
     </>
   );
 }

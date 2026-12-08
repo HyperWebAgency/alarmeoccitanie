@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +48,13 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
 
       <section className="border-b border-[#eee] px-[1.2rem] pt-[7rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-[8.5rem] min-[769px]:pb-8">
         <h1 className="mx-auto max-w-[56.25rem] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem]">
-          {project.title}
+          {/* The city name stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen. */}
+          {project.title.split(project.city).map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 && <span className="whitespace-nowrap">{project.city}</span>}
+              {part}
+            </Fragment>
+          ))}
         </h1>
         <Breadcrumb
           items={[
@@ -109,6 +116,9 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
               </div>
             </dl>
 
+            {/* No brand listed for the project: the whole block is left out. */}
+            {page.brands.length > 0 && (
+              <>
             <p className={`${label} mt-7 border-t border-[#e5e7eb] pt-6`}>Marques installées</p>
             <ul className="mt-3 flex flex-wrap gap-3">
               {page.brands.map((brand) => (
@@ -131,6 +141,8 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
                 </li>
               ))}
             </ul>
+              </>
+            )}
           </aside>
         </div>
 

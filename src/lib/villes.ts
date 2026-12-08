@@ -301,6 +301,82 @@ const allVilles: Ville[] = [
       },
     },
   },
+  {
+    slug: "saint-gely-du-fesc",
+    name: "Saint-Gély-du-Fesc",
+    department: "Hérault (34)",
+    realisations: ["installation-alarme-maison-saint-gely-du-fesc"],
+    // Alarme only for Saint-Gély-du-Fesc (user, 2026-12-08).
+    pages: {
+      alarme: {
+        metaTitle: "Installation Alarme à Saint-Gély-du-Fesc | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation d'alarme à Saint-Gély-du-Fesc (34) : pose ou remplacement de votre alarme, pour maison et commerce, avec alerte sur smartphone. Sans abonnement, devis gratuit.",
+        h1: "Installation d'alarme à Saint-Gély-du-Fesc",
+        intro:
+          "Installation d'alarme à Saint-Gély-du-Fesc, pour votre maison ou votre commerce : pose d'une alarme neuve ou remplacement d'un ancien système, avec une alerte sur votre smartphone en cas d'intrusion. Nous avons récemment remplacé l'alarme d'une maison à Saint-Gély-du-Fesc.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur alarme à Saint-Gély-du-Fesc",
+          items: [
+            {
+              icon: "/images/icons/alarme-intrusion.svg",
+              title: "Remplacer une alarme devenue trop ancienne",
+              text: "Un ancien système peut être remplacé entièrement : à Saint-Gély-du-Fesc, nous avons changé une alarme vieille de 12 ans.",
+            },
+            {
+              icon: "/images/icons/tranquillite.svg",
+              title: "Une alarme sans abonnement",
+              text: "Aucun abonnement obligatoire, et une installation que nous adaptons à votre budget.",
+            },
+            {
+              icon: "/images/icons/maison.svg",
+              title: "Sécuriser chaque recoin de la maison",
+              text: "Détecteurs de mouvement dans les pièces, détecteurs d'ouverture sur les fenêtres, sirènes intérieure et extérieure pour la dissuasion.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Saint-Gély-du-Fesc",
+              text: "Basés à Castelnau-le-Lez, nous intervenons à Saint-Gély-du-Fesc dans la semaine, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        // Written for this page (no brands, like Mauguio), from the facts of the Saint-Gély-du-Fesc project.
+        intervention: {
+          title: "Une alarme de 12 ans remplacée dans une maison à Saint-Gély-du-Fesc",
+          text: "Cette propriétaire de Saint-Gély-du-Fesc voulait sécuriser sa maison sans abonnement, avec un budget très serré. Nous avons remplacé son alarme, vieille de 12 ans, par un système complet : 3 détecteurs de mouvement, des détecteurs d'ouverture sur les fenêtres, une sirène intérieure, une sirène extérieure, un clavier et une télécommande. Elle arme et désarme aussi son alarme depuis son téléphone.",
+        },
+        // Sourced (city-faq-researcher, 2026-12-08): SSMSI 2025 commune file (34255) and département file, Insee
+        // 2023 dossier complet (LOG T3), the town's Tranquillité Vacances page, CVS 2019 report (2016-2018 averages).
+        faq: [
+          {
+            question: "Combien de cambriolages y a-t-il à Saint-Gély-du-Fesc ?",
+            answer:
+              "En 2025, 29 cambriolages de logement ont été enregistrés à Saint-Gély-du-Fesc, selon les chiffres du ministère de l'Intérieur, soit environ 6,3 pour 1 000 logements. C'est le même niveau que la moyenne de l'Hérault (6,3) et un peu au-dessus de la moyenne nationale (5,6). Le nombre varie d'une année à l'autre : 22 cambriolages avaient été enregistrés dans la commune en 2023, puis 39 en 2024.",
+          },
+          {
+            question: "Comment protéger sa maison pendant les vacances à Saint-Gély-du-Fesc ?",
+            answer:
+              "En gardant l'alarme en marche et en signalant votre absence à la police municipale. L'Opération Tranquillité Vacances de Saint-Gély-du-Fesc est gratuite et fonctionne toute l'année : les policiers municipaux passent près de votre domicile, de jour comme de nuit. Prévenez-les au moins 7 jours avant votre départ. Pendant votre absence, les alertes de l'alarme arrivent sur votre smartphone et sur celui des proches que vous avez ajoutés.",
+          },
+          {
+            question: "Par où les cambrioleurs entrent-ils dans une maison ?",
+            answer:
+              "Le plus souvent par une porte. Selon l'enquête nationale de victimation de l'Insee et du ministère de l'Intérieur, les cambrioleurs ont forcé ou tenté de forcer une porte dans 64 % des cambriolages et tentatives, une fenêtre dans 23 % des cas, et ont escaladé un balcon, une clôture ou une grille dans 18 % des cas (moyenne 2016-2018). C'est pourquoi une alarme surveille les portes et fenêtres avec des détecteurs d'ouverture, et l'intérieur avec des détecteurs de mouvement.",
+          },
+          {
+            question: "Une maison est-elle plus cambriolée qu'un appartement ?",
+            answer:
+              "Non, pas plus souvent : selon l'enquête nationale de victimation de l'Insee et du ministère de l'Intérieur, 1,8 % des ménages vivant dans une maison individuelle ont subi un cambriolage ou une tentative chaque année entre 2016 et 2018, autant que ceux vivant en appartement. Bon à savoir à Saint-Gély-du-Fesc, où quatre logements sur cinq sont des maisons (81,5 % en 2023 selon l'Insee, contre 46,9 % dans l'Hérault).",
+          },
+          {
+            question: "Intervenez-vous à Saint-Gély-du-Fesc pour installer une alarme ?",
+            answer:
+              "Oui : nous avons déjà installé dans une maison de Saint-Gély-du-Fesc une alarme avec détecteurs de mouvement, détecteurs d'ouverture sur les fenêtres et sirènes intérieure et extérieure. Basés à Castelnau-le-Lez, nous venons en général dans la semaine, le jour même en cas d'urgence, avec un devis et un déplacement gratuits. Pour une maison, la pose prend d'une demi-journée à une journée, jusqu'à 3 jours selon le projet, et aucun abonnement n'est obligatoire.",
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export const villes = allVilles.filter((v) => !v.hidden);
