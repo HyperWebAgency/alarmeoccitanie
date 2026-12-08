@@ -314,7 +314,8 @@ const allVilles: Ville[] = [
           "Installation d'alarme à Saint-Gély-du-Fesc (34) : pose ou remplacement de votre alarme, pour maison et commerce, avec alerte sur smartphone. Sans abonnement, devis gratuit.",
         h1: "Installation d'alarme à Saint-Gély-du-Fesc",
         intro:
-          "Installation d'alarme à Saint-Gély-du-Fesc, pour votre maison ou votre commerce : pose d'une alarme neuve ou remplacement d'un ancien système, avec une alerte sur votre smartphone en cas d'intrusion. Nous avons récemment remplacé l'alarme d'une maison à Saint-Gély-du-Fesc.",
+          // What we do, for the keyword — no mention of the job here (user, 2026-12-09): the job has its own section.
+          "Installation d'alarme à Saint-Gély-du-Fesc pour votre maison, votre appartement ou votre commerce. Nous posons et mettons en service votre système d'alarme : détecteurs de mouvement, détecteurs d'ouverture, sirène et alerte sur votre smartphone en cas d'intrusion.",
         needs: {
           title: "Ce que recherchaient nos clients pour leur alarme à Saint-Gély-du-Fesc",
           items: [
