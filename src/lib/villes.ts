@@ -378,6 +378,162 @@ const allVilles: Ville[] = [
       },
     },
   },
+  {
+    slug: "palavas-les-flots",
+    name: "Palavas-les-Flots",
+    department: "Hérault (34)",
+    realisations: ["camera-axis-ecran-entree-commerce-palavas-les-flots"],
+    // Vidéosurveillance only for Palavas-les-Flots (user, 2026-12-11).
+    pages: {
+      videosurveillance: {
+        // Target keyword given by the user (2026-12-11): « installateur vidéosurveillance Palavas-les-Flots ».
+        // The URL and the H1 say « installation » (the pattern of every city page); the title, the description
+        // and the hero text say « installateur », so the page carries both wordings.
+        metaTitle: "Installateur Vidéosurveillance à Palavas-les-Flots | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installateur de vidéosurveillance à Palavas-les-Flots (34) : caméras de surveillance pour maison, appartement et commerce, images en direct sur smartphone. Devis gratuit.",
+        h1: "Installation de vidéosurveillance à Palavas-les-Flots",
+        intro:
+          // What we do, for the keyword — no mention of the job here (user, 2026-12-09): the job has its own section.
+          "Installateur de vidéosurveillance à Palavas-les-Flots, pour votre maison, votre appartement ou votre commerce. Nous posons et mettons en service vos caméras de surveillance, à l'intérieur comme à l'extérieur, avec vos images en direct sur votre smartphone.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Palavas-les-Flots",
+          items: [
+            {
+              icon: "/images/icons/commerce.svg",
+              // Not « Montrer aux clients qu'ils sont filmés » (user, 2026-12-11: "a bit weird").
+              title: "Dissuader le vol dès l'entrée du commerce",
+              text: "Une caméra à l'entrée et un écran qui affiche son image en direct. À Palavas-les-Flots, nous avons équipé un commerce de cette façon.",
+            },
+            {
+              icon: "/images/icons/acces-a-distance-camera.svg",
+              title: "Voir ses caméras à distance",
+              text: "Vos images en direct sur votre smartphone, que vous soyez sur place, chez vous ou en déplacement. Sans abonnement.",
+            },
+            {
+              icon: "/images/icons/residence-secondaire.svg",
+              title: "Surveiller un logement quand on n'y est pas",
+              text: "Résidence principale ou secondaire : vos caméras veillent sur votre logement pendant votre absence.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Palavas-les-Flots",
+              text: "Basés à Castelnau-le-Lez, nous intervenons à Palavas-les-Flots dans la semaine, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        // Written for this page (no brands, like Mauguio), from the facts of the Palavas-les-Flots project.
+        intervention: {
+          title: "Une caméra et un écran à l'entrée d'un commerce à Palavas-les-Flots",
+          text: "Ce commerce de Palavas-les-Flots voulait que les clients qui entrent voient qu'ils sont filmés. Nous avons posé une caméra dôme face à l'entrée et, juste en dessous, un écran qui affiche son image en direct : chaque personne qui passe la porte se voit à l'écran.",
+        },
+        // Sourced (city-faq-researcher, 2026-12-11; figures re-checked in the downloaded files): SSMSI 2025
+        // commune file (34192: 52 / 43 / 37 burglaries in 2023 / 2024 / 2025, 8 625 dwellings) and département
+        // file, Insee 2023 dossier complet COM-34192 (LOG T1: 4 286 résidences secondaires out of 8 526 dwellings),
+        // Insee « fiche logements » (furnished tourist rentals count as résidences secondaires), CNIL Direct
+        // (camera inside a rented dwelling), CNIL « chez soi » and CNIL « commerces » (how long images are kept).
+        // Left out on purpose: « à quoi sert l'écran à l'entrée d'un magasin » (it is the job page's own question).
+        faq: [
+          {
+            question: "Quel est le taux de cambriolage à Palavas-les-Flots ?",
+            answer:
+              "Environ 4,3 pour 1 000 logements en 2025 : 37 cambriolages de logement ont été enregistrés à Palavas-les-Flots cette année-là, contre 6,3 pour 1 000 dans l'Hérault et 5,6 en France, selon les chiffres du ministère de l'Intérieur. Ce taux est calculé sur l'ensemble des logements de la commune, résidences secondaires comprises. Le nombre a baissé deux années de suite : 52 cambriolages en 2023, 43 en 2024, puis 37 en 2025.",
+          },
+          {
+            question: "Peut-on installer une caméra dans une location saisonnière ?",
+            answer:
+              "Non, pas à l'intérieur d'un logement loué : selon la CNIL, cela porterait une atteinte disproportionnée à la vie privée des locataires. En revanche, vous pouvez filmer l'intérieur d'un logement que vous occupez vous-même, comme tout particulier chez lui. C'est un point à connaître à Palavas-les-Flots, où un logement sur deux est une résidence secondaire, catégorie qui inclut selon l'Insee les meublés loués aux vacanciers (50,3 % en 2023, contre 9,7 % en France).",
+          },
+          {
+            question: "Combien de temps sont conservées les images de vidéosurveillance d'un magasin ?",
+            answer:
+              "Un mois au maximum, en principe, selon la CNIL. La durée doit correspondre au but des caméras, et non à la seule capacité de stockage de l'enregistreur : en règle générale, quelques jours suffisent pour vérifier ce qui s'est passé après un incident. Si une procédure judiciaire est engagée, après une plainte par exemple, les images utiles peuvent être extraites et conservées le temps de la procédure.",
+          },
+          {
+            question: "Avez-vous déjà installé des caméras de surveillance à Palavas-les-Flots ?",
+            answer:
+              "Oui : dans un commerce de Palavas-les-Flots, nous avons installé une caméra dôme Axis face à l'entrée, ainsi qu'un écran sur lequel les clients qui entrent voient qu'ils sont filmés. Basés à Castelnau-le-Lez, nous venons en général dans la semaine, le jour même en cas d'urgence, avec un devis et un déplacement gratuits. Pour une maison, la pose prend d'une demi-journée à une journée, jusqu'à 3 jours selon le projet ; pour un commerce, tout dépend du projet, du matériel et du nombre de caméras. Aucun abonnement n'est obligatoire.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "lunel",
+    name: "Lunel",
+    department: "Hérault (34)",
+    realisations: ["6-cameras-surveillance-4mp-entreprise-lunel"],
+    // Vidéosurveillance only for Lunel (user, 2026-12-11: « Installation vidéosurveillance Lunel »).
+    pages: {
+      videosurveillance: {
+        metaTitle: "Installation Vidéosurveillance à Lunel | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation de vidéosurveillance à Lunel (34) : caméras de surveillance pour maison, commerce et entreprise, images à distance et alertes sur smartphone. Devis gratuit.",
+        h1: "Installation de vidéosurveillance à Lunel",
+        intro:
+          // What we do, for the keyword — no mention of the job here (user, 2026-12-09): the job has its own section.
+          "Installation de vidéosurveillance à Lunel, pour votre maison, votre commerce ou votre entreprise. Nous posons et mettons en service vos caméras de surveillance, avec vos images en direct sur votre smartphone et une alerte dès qu'un mouvement est détecté.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Lunel",
+          items: [
+            {
+              icon: "/images/icons/entrepot.svg",
+              title: "Savoir qui s'approche de ses locaux",
+              text: "Des caméras sur les façades et aux entrées : à Lunel, nous en avons posé 6 pour une entreprise qui constatait des visites suspectes.",
+            },
+            {
+              icon: "/images/icons/intrusion.svg",
+              title: "Être alerté dès qu'un mouvement est détecté",
+              text: "Quand une caméra détecte un mouvement, l'alerte arrive en temps réel sur votre smartphone.",
+            },
+            {
+              icon: "/images/icons/acces-a-distance-camera.svg",
+              title: "Voir ses caméras à distance",
+              text: "Vos caméras en direct sur votre téléphone, depuis chez vous ou en déplacement. Sans abonnement.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Lunel",
+              text: "Basés à Castelnau-le-Lez, nous intervenons à Lunel dans la semaine, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        // Written for this page (no brands, like Mauguio), from the facts of the Lunel project.
+        intervention: {
+          title: "6 caméras pour surveiller les locaux d'une entreprise à Lunel",
+          text: "Cette entreprise de Lunel voyait des personnes venir jusqu'à ses portes, puis repartir. Nous avons posé 6 caméras 4 MP autour de ses locaux, pour qu'elle voie tout ce qui s'y passe. Les images se consultent à distance, et une alerte arrive en temps réel dès qu'un mouvement est détecté.",
+        },
+        // Sourced (city-faq-researcher, 2026-12-11; figures and CNIL sentences re-checked in the downloaded
+        // files): SSMSI 2025 commune file (34145: 96 / 71 / 71 / 54 burglaries in 2022–2025, 12 660 dwellings,
+        // 54 = lowest since 2016) and département file, Insee dossier complet COM-34145 (LOG T3 RP2023: 7 185
+        // houses out of 12 705 dwellings; RES T1: 1 079 établissements employeurs fin 2024), CNIL
+        // « vidéosurveillance au travail » and « chez soi ».
+        // The list of accesses in « Où placer… » is general advice, not a sourced fact (flagged to the user).
+        faq: [
+          {
+            question: "Les cambriolages sont-ils en baisse à Lunel ?",
+            answer:
+              "Oui : 54 cambriolages de logement ont été enregistrés à Lunel en 2025, contre 71 en 2023 comme en 2024, et 96 en 2022, selon les chiffres du ministère de l'Intérieur. C'est le nombre le plus bas enregistré dans la commune depuis 2016, première année publiée. Cela représente environ 4,3 cambriolages pour 1 000 logements, contre 6,3 dans l'Hérault et 5,6 en France la même année.",
+          },
+          {
+            question: "Que peut-on filmer avec des caméras de surveillance dans une entreprise ?",
+            answer:
+              "Les accès et les zones de stockage, mais pas les salariés à leur poste. Selon la CNIL, les caméras d'une entreprise peuvent filmer les entrées et sorties des bâtiments, les issues de secours, les voies de circulation et les zones où sont entreposés marchandises ou biens de valeur. Elles ne doivent filmer ni les zones de pause, ni les toilettes, ni les employés à leur poste, sauf cas particulier : devant une caisse, elles visent la caisse plutôt que le caissier. À Lunel, l'Insee recensait 1 079 établissements employeurs fin 2024.",
+          },
+          {
+            question: "Où placer ses caméras de surveillance extérieures ?",
+            answer:
+              "Face aux accès : portail, allée, porte d'entrée, porte de garage et baies vitrées. Orientez chaque caméra vers votre terrain : selon la CNIL, un particulier peut filmer son jardin et son chemin d'accès privé, mais pas la voie publique. La question concerne une majorité de logements à Lunel : 56,6 % sont des maisons en 2023 selon l'Insee, contre 46,9 % dans l'Hérault et 54,7 % en France.",
+          },
+          {
+            question: "Avez-vous déjà installé des caméras de surveillance à Lunel ?",
+            answer:
+              "Oui : nous avons équipé une entreprise de Lunel qui constatait des visites suspectes, des personnes venant jusqu'à ses portes avant de repartir. Nous y avons posé 6 caméras 4 MP pour couvrir l'ensemble du site : les images se consultent à distance, et une alerte arrive en temps réel dès qu'un mouvement est détecté. Basés à Castelnau-le-Lez, nous venons en général dans la semaine, le jour même en cas d'urgence, avec un devis et un déplacement gratuits et sans abonnement obligatoire.",
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export const villes = allVilles.filter((v) => !v.hidden);

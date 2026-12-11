@@ -49,7 +49,7 @@ export default async function VillePage({ params }: PageProps<"/[slug]">) {
         sellingPoints={villeServices[service].sellingPoints}
       />
       <TrustBar />
-      {page.needs && <VilleNeeds title={page.needs.title} items={page.needs.items} />}
+      {page.needs && <VilleNeeds title={page.needs.title} city={ville.name} items={page.needs.items} />}
       {project?.page && page.intervention && (
         <VilleIntervention
           city={ville.name}

@@ -50,6 +50,8 @@ const brands = {
   hikvision: { name: "Hikvision", logo: { src: "/images/brands/hikvision.webp", width: 320, height: 63 } },
   dahua: { name: "Dahua", logo: { src: "/images/brands/dahua.webp", width: 262, height: 80 } },
   ajax: { name: "Ajax", logo: { src: "/images/brands/ajax.webp", width: 320, height: 71 } },
+  // Same logo file as the homepage « marques » strip.
+  axis: { name: "Axis", logo: { src: "/images/brands/axis-communications.webp", width: 222, height: 80 } },
 } satisfies Record<string, Brand>;
 
 // Product catalogue for the project pages. Pictures: official Dahua / Ajax product images (transparent
@@ -192,6 +194,167 @@ const products = {
 } satisfies Record<string, Product>;
 
 const allRealisations: Realisation[] = [
+  {
+    // Slug and meta title deliberately NOT « installation-videosurveillance-… »: that keyword belongs to the
+    // city page (/installation-videosurveillance-lunel), see the Saint-Gély-du-Fesc entry below.
+    slug: "6-cameras-surveillance-4mp-entreprise-lunel",
+    // Only on /realisations: the homepage keeps its 6 projects (see the Mauguio entry).
+    homepage: false,
+    // The user's wording (2026-12-11). It is the title shown on the page and on the cards; the meta title below
+    // stays different on purpose (their rule of the same day: a job's Google title must not copy the city
+    // page's « Installation … à <Ville> ») — told the user.
+    title: "Installation de vidéosurveillance pour professionnels à Lunel",
+    tags: ["Vidéosurveillance"],
+    year: "2026",
+    city: "Lunel",
+    location: "Lunel (34 - Hérault)",
+    // Cropped from the landscape original (3 cameras on the corner of the building): the gallery tiles are
+    // portrait, and its automatic crop cut the third camera.
+    image: {
+      src: "/images/realisations/6-cameras-surveillance-4mp-entreprise-lunel/cameras-dahua-4mp-facade-entreprise-lunel.webp",
+      alt: "Une caméra dôme et deux caméras tubes Dahua à l'angle du bâtiment d'une entreprise à Lunel (Hérault)",
+      width: 900,
+      height: 1200,
+    },
+    // Keeps the three cameras in the 4:3 card on /realisations.
+    coverPosition: "50% 42%",
+    // Facts from the user (2026-12-11): the last project done; a company that had « weird visits », people
+    // coming to the doors and leaving, « in a bad area »; 6 cameras « to see everything », all 4 MP; everything
+    // viewable remotely; real-time alerts on motion detection.
+    // From the photos: Dahua logo on the cameras (the user did not name the brand), dome and bullet cameras on
+    // a metal-clad building, at its entrance and under a canopy.
+    // Left out of the copy on purpose: « bad area » (the page is read by people from Lunel) — told the user.
+    // ⚠️ NOT given: the type of company, the camera models (no `products`), a recorder.
+    // Photo « camera-tube-angle-… » is cropped: the original showed a third party's van (company name, phone
+    // number and licence plate readable).
+    page: {
+      metaTitle: "6 caméras Dahua 4 MP pour une entreprise à Lunel | Alarme Occitanie",
+      metaDescription:
+        "Réalisation à Lunel (34) : 6 caméras de surveillance Dahua 4 MP pour une entreprise, après des visites suspectes. Images à distance et alertes en temps réel.",
+      client: "Professionnel",
+      intro:
+        "Pose de 6 caméras de surveillance Dahua 4 MP dans les locaux d'une entreprise à Lunel, après des visites suspectes. Les images se consultent à distance, et une alerte est envoyée en temps réel dès qu'un mouvement est détecté.",
+      besoin:
+        "Cette entreprise de Lunel constatait des visites suspectes : des personnes venaient jusqu'à ses portes, puis repartaient. Elle voulait voir tout ce qui se passe autour de ses locaux.",
+      intervention: [
+        "Pose de 6 caméras de surveillance Dahua 4 MP, pour voir l'ensemble du site.",
+        "Caméras dômes et caméras tubes fixées sur les façades et aux entrées du bâtiment.",
+        "Consultation des images à distance.",
+        "Alertes en temps réel en cas de détection de mouvement.",
+      ],
+      faq: [
+        {
+          question: "Que faire quand des inconnus viennent rôder autour de son entreprise ?",
+          answer:
+            "Cette entreprise de Lunel voyait des personnes venir jusqu'à ses portes, puis repartir. Nous avons posé 6 caméras 4 MP autour de ses locaux : elle voit désormais qui s'approche, et reçoit une alerte en temps réel dès qu'un mouvement est détecté.",
+        },
+        {
+          question: "Est-on prévenu quand une caméra détecte un mouvement ?",
+          answer:
+            "Oui. Sur cette installation à Lunel, une alerte est envoyée en temps réel dès qu'une caméra détecte un mouvement, et les images se consultent à distance.",
+        },
+        {
+          question: "Combien de caméras faut-il pour surveiller les locaux d'une entreprise ?",
+          answer:
+            "Cela dépend de la taille du site et du nombre d'accès. À Lunel, nous avons posé 6 caméras 4 MP pour que l'entreprise voie tout ce qui se passe autour de ses locaux.",
+        },
+      ],
+      brands: [brands.dahua],
+      photos: [
+        {
+          src: "/images/realisations/6-cameras-surveillance-4mp-entreprise-lunel/camera-dome-dahua-auvent-entreprise-lunel.webp",
+          alt: "Caméra dôme Dahua fixée sous un auvent, près d'un projecteur, sur le bâtiment d'une entreprise à Lunel",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/6-cameras-surveillance-4mp-entreprise-lunel/camera-tube-angle-batiment-entreprise-lunel.webp",
+          alt: "Caméra tube fixée à l'angle du bardage métallique d'une entreprise à Lunel",
+          width: 810,
+          height: 1080,
+        },
+        {
+          src: "/images/realisations/6-cameras-surveillance-4mp-entreprise-lunel/camera-dome-dahua-mur-entreprise-lunel.webp",
+          alt: "Caméra dôme Dahua fixée sur un mur crépi, avec son câble sous gaine, dans une entreprise à Lunel",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/6-cameras-surveillance-4mp-entreprise-lunel/camera-dome-bardage-entreprise-lunel.webp",
+          alt: "Caméra dôme fixée en hauteur sur un bardage métallique, dans les locaux d'une entreprise à Lunel",
+          width: 1200,
+          height: 1600,
+        },
+      ],
+    },
+  },
+  {
+    // Slug and meta title deliberately NOT « installation-videosurveillance-… »: that keyword belongs to the
+    // city page (/installation-videosurveillance-palavas-les-flots), see the Saint-Gély-du-Fesc entry below.
+    slug: "camera-axis-ecran-entree-commerce-palavas-les-flots",
+    // Only on /realisations: the homepage keeps its 6 projects (see the Mauguio entry).
+    homepage: false,
+    title: "Caméra Axis et écran à l'entrée d'un commerce à Palavas-les-Flots",
+    tags: ["Vidéosurveillance"],
+    year: "2026",
+    city: "Palavas-les-Flots",
+    location: "Palavas-les-Flots (34 - Hérault)",
+    image: {
+      src: "/images/realisations/camera-axis-ecran-entree-commerce-palavas-les-flots/camera-dome-axis-commerce-palavas-les-flots.webp",
+      alt: "Caméra dôme Axis blanche fixée sur un mur bleu, dans un commerce à Palavas-les-Flots (Hérault)",
+      width: 1200,
+      height: 1600,
+    },
+    // Keeps the whole camera in the 4:3 card on /realisations (the photo is a portrait).
+    coverPosition: "50% 38%",
+    // Facts from the user (2026-12-11): a shop (« un commerce ») in Palavas-les-Flots; Axis camera, « une marque
+    // suédoise »; a screen so that customers coming in see that they are filmed.
+    // From the two photos: one white Axis dome camera on a blue wall, the screen right under it, showing the
+    // entrance live (so the camera faces the entrance).
+    // ⚠️ NOT given by the user: the number of cameras (the copy only speaks of the one in the photos), the type
+    // of shop, the camera model (no `products` — never guess a reference), recording / remote access.
+    page: {
+      metaTitle: "Caméra Axis dans un commerce à Palavas-les-Flots | Alarme Occitanie",
+      metaDescription:
+        "Réalisation à Palavas-les-Flots (34) : caméra dôme Axis à l'entrée d'un commerce, avec un écran sur lequel les clients qui entrent voient qu'ils sont filmés.",
+      client: "Professionnel",
+      intro:
+        "Pose d'une caméra dôme Axis, une marque suédoise, à l'entrée d'un commerce à Palavas-les-Flots. Un écran fixé juste en dessous affiche son image en direct : les clients qui entrent voient qu'ils sont filmés.",
+      besoin:
+        "Ce commerce de Palavas-les-Flots voulait une caméra de surveillance à son entrée, et que les clients qui entrent voient qu'ils sont filmés.",
+      intervention: [
+        "Pose d'une caméra dôme Axis, une marque suédoise, en hauteur sur le mur face à l'entrée du commerce.",
+        "Installation d'un écran juste sous la caméra, tourné vers l'entrée.",
+        "Affichage en direct de l'image de la caméra sur cet écran : les clients qui entrent voient qu'ils sont filmés.",
+      ],
+      faq: [
+        {
+          question: "À quoi sert un écran à l'entrée d'un commerce ?",
+          answer:
+            "Il montre aux clients qui entrent qu'ils sont filmés. Dans ce commerce de Palavas-les-Flots, l'écran est fixé sous la caméra Axis et affiche son image en direct : chaque personne qui passe la porte se voit à l'écran.",
+        },
+        {
+          question: "Quelle marque de caméra a été installée dans ce commerce ?",
+          answer:
+            "Une caméra Axis, une marque suédoise. Il s'agit d'une caméra dôme, fixée en hauteur sur un mur du commerce.",
+        },
+        {
+          question: "Où la caméra est-elle placée dans ce commerce ?",
+          answer:
+            "En hauteur, sur le mur face à l'entrée. De là, elle filme les personnes qui entrent dans le commerce, et son image s'affiche sur l'écran posé juste en dessous.",
+        },
+      ],
+      brands: [brands.axis],
+      photos: [
+        {
+          src: "/images/realisations/camera-axis-ecran-entree-commerce-palavas-les-flots/camera-axis-ecran-entree-commerce-palavas-les-flots.webp",
+          alt: "Caméra dôme Axis au-dessus d'un écran qui affiche en direct l'entrée d'un commerce à Palavas-les-Flots",
+          width: 1600,
+          height: 1200,
+        },
+      ],
+    },
+  },
   {
     slug: "installation-alarme-maison-saint-gely-du-fesc",
     // Only on /realisations: the homepage keeps its 6 projects (see the Mauguio entry).

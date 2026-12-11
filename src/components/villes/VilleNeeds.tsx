@@ -1,18 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { site } from "@/lib/site";
 import { quoteHref } from "@/lib/navigation";
 import type { VilleNeed } from "@/lib/villes";
 
 // "Ce que recherchaient nos clients… à <Ville>": the homepage ClientNeeds section (same photo and badge)
 // with the city page's own title and points.
-export function VilleNeeds({ title, items }: { title: string; items: VilleNeed[] }) {
+export function VilleNeeds({ title, city, items }: { title: string; city: string; items: VilleNeed[] }) {
   return (
     <section className="bg-white px-8 pt-20 [line-height:normal] max-[769px]:px-5 max-[769px]:pt-12">
       <div className="mx-auto grid max-w-[75rem] grid-cols-2 items-center gap-16 max-[901px]:grid-cols-1 max-[901px]:gap-10">
         <div>
           <h2 className="mb-5 font-poppins text-[2.2rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] max-[769px]:text-[1.6rem]">
-            {title}
+            {/* The city name stays in one piece: a hyphenated name (Palavas-les-Flots) must not break at a hyphen. */}
+            {title.split(city).map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span className="whitespace-nowrap">{city}</span>}
+                {part}
+              </Fragment>
+            ))}
           </h2>
 
           <ul className="mb-8 flex flex-col gap-5">
