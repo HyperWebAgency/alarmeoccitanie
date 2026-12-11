@@ -217,7 +217,10 @@ const allRealisations: Realisation[] = [
     // photos look like Dahua's alarm range). Until the user confirms it: no brand in the copy, `brands` empty,
     // no `products`. Then add the brand to the title, intro, alts and `brands`, and the "partenaire exclusif" claim.
     page: {
-      metaTitle: "Installation alarme maison à Saint-Gély-du-Fesc | Alarme Occitanie",
+      // Deliberately NOT « Installation alarme … à Saint-Gély-du-Fesc » (user, 2026-12-11): that keyword belongs to
+      // the city page (/installation-alarme-saint-gely-du-fesc). With the old title Google ranked this job page
+      // instead of the city page for it.
+      metaTitle: "Projet d'alarme chez un client à Saint-Gély-du-Fesc | Alarme Occitanie",
       metaDescription:
         "Réalisation à Saint-Gély-du-Fesc (34) : remplacement d'une alarme de 12 ans par un système sans abonnement, avec détecteurs, sirènes, clavier et télécommande.",
       client: "Particulier",
