@@ -21,6 +21,7 @@ const clients = [
     width: 113,
     height: 50,
   },
+  { src: "/images/clients/scholler.webp", name: "Scholler", width: 78, height: 50 },
 ];
 
 // The track holds 3 copies of the logos and slides by one copy per loop (seamless up to ~3300px wide).
@@ -72,7 +73,7 @@ export function TrustBar() {
       >
         <div
           ref={trackRef}
-          className="flex w-max animate-trust-marquee max-[769px]:[animation-duration:25.56s] max-md:[animation-duration:21.11s] motion-reduce:animate-none"
+          className="flex w-max animate-trust-marquee max-[769px]:[animation-duration:28.12s] max-md:[animation-duration:23.22s] motion-reduce:animate-none"
         >
           {copies.map((copy) => (
             <ul

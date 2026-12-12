@@ -27,8 +27,8 @@ export function VilleIntervention({
       <div className="mx-auto max-w-[68.75rem]">
         <div className="mb-8 text-center">
           <h2 className="mx-auto max-w-[53.125rem] font-poppins text-[1.6rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] min-[769px]:text-[2.2rem]">
-            {/* The city name never breaks at one of its hyphens (Saint-Gély-du-Fesc). */}
-            Notre dernière intervention à <span className="whitespace-nowrap">{city}</span>
+            {/* The city name never breaks at one of its hyphens (Saint-Gély-du-Fesc), unless it is wider than the screen. */}
+            Notre dernière intervention à <span className="inline-block max-w-full">{city}</span>
           </h2>
           <p className="mx-auto mt-3 max-w-[43.75rem] text-[1.05rem] text-[#555] min-[769px]:text-[1.15rem]">{title}</p>
         </div>

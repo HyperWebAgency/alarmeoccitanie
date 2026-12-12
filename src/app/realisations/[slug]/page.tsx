@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DarkLogoOverlay } from "@/components/layout/DarkLogoOverlay";
 import { CalendarIcon, PinIcon } from "@/components/home/Realisations";
 import { ProjectGallery } from "@/components/realisations/ProjectGallery";
+import { ProductGrid } from "@/components/realisations/ProductGrid";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -48,10 +49,11 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
 
       <section className="border-b border-[#eee] px-[1.2rem] pt-[7rem] pb-6 text-center min-[769px]:px-8 min-[769px]:pt-[8.5rem] min-[769px]:pb-8">
         <h1 className="mx-auto max-w-[56.25rem] font-poppins text-[1.6rem] leading-[1.2] font-bold text-[#1a1a1a] min-[769px]:text-[2.2rem]">
-          {/* The city name stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen. */}
+          {/* The city name stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen,
+              unless it is wider than the screen (inline-block + max-w-full, see VilleHero). */}
           {project.title.split(project.city).map((part, i) => (
             <Fragment key={i}>
-              {i > 0 && <span className="whitespace-nowrap">{project.city}</span>}
+              {i > 0 && <span className="inline-block max-w-full">{project.city}</span>}
               {part}
             </Fragment>
           ))}
@@ -146,29 +148,11 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
           </aside>
         </div>
 
-        {/* The products used on this job (manufacturer pictures), when the project lists them. No tile behind the
-            pictures (user, 2026-12-08): they sit straight on the page. */}
+        {/* The products used on this job (manufacturer pictures), when the project lists them. */}
         {page.products && page.products.length > 0 && (
           <section className="mt-14">
             <h2 className={h2}>Le matériel installé</h2>
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 min-[640px]:grid-cols-3 min-[1000px]:grid-cols-4">
-              {page.products.map((product) => (
-                <li key={product.name}>
-                  <div className="flex aspect-square items-center justify-center p-3">
-                    <Image
-                      src={product.image.src}
-                      alt={product.image.alt}
-                      width={product.image.width}
-                      height={product.image.height}
-                      sizes="(min-width: 1537px) 16vw, (min-width: 1000px) 250px, (min-width: 640px) 30vw, 45vw"
-                      className="size-full object-contain"
-                    />
-                  </div>
-                  {/* Centred under its picture (user, 2026-12-09): the pictures sit in the middle of their column. */}
-                  <p className="mt-3 text-center text-[0.95rem] leading-[1.35] font-semibold text-[#1a1a1a]">{product.name}</p>
-                </li>
-              ))}
-            </ul>
+            <ProductGrid products={page.products} className="mt-6" />
           </section>
         )}
 

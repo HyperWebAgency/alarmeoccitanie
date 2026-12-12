@@ -14,8 +14,8 @@
      containing block of the fixed mobile menu inside it). */
   --animate-nav-fade-in-down: navFadeInDown 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards;
   --animate-tab-slide-in: tabSlideIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.7s backwards;
-  /* zozo moves the logos 0.5px/frame (≈30px/s at 60Hz): one 1840px copy in 61.33s. */
-  --animate-trust-marquee: trustMarquee 61.33s linear infinite;
+  /* zozo moves the logos 0.5px/frame (≈30px/s at 60Hz): one copy of the 11 logos (2024px) in 67.47s — add 6.13s per extra logo to keep that speed (and scale the two mobile durations in TrustBar.tsx the same way). */
+  --animate-trust-marquee: trustMarquee 67.47s linear infinite;
   /* "Les marques qu'on maîtrise" — two logo columns scrolling opposite ways, 28s/loop like zozo. */
   --animate-brands-scroll-up: brandsScrollUp 28s linear infinite;
   --animate-brands-scroll-down: brandsScrollDown 28s linear infinite;

@@ -43,8 +43,9 @@ export type Realisation = {
 };
 
 // A product shown on a project page: the manufacturer's official picture on a transparent background, and its
-// name. No model references on the site (user, 2026-12-08) — the model is only noted in a comment here.
-export type Product = { name: string; image: Photo };
+// name. No model references on the job pages (user, 2026-12-08) — the model is only noted in a comment here.
+// `model` (shown in small under the name) is only set on the Ajax equipment page, see src/lib/ajax.ts.
+export type Product = { name: string; image: Photo; model?: string };
 
 const brands = {
   hikvision: { name: "Hikvision", logo: { src: "/images/brands/hikvision.webp", width: 320, height: 63 } },
@@ -58,7 +59,7 @@ const brands = {
 // background, white versions), trimmed and converted to WebP in public/images/produits. To add a product, add
 // its picture there and an entry here, then list it in the project's `products`.
 // Titles carry no « Ajax » (user, 2026-12-09: brand removed from the product titles; « Dahua » stays).
-const products = {
+export const products = {
   dahuaHfw2449: {
     name: "Caméra extérieure Dahua 4 MP", // IPC-HFW2449S-S-IL
     image: {
@@ -194,6 +195,105 @@ const products = {
 } satisfies Record<string, Product>;
 
 const allRealisations: Realisation[] = [
+  {
+    // Slug and meta title deliberately NOT « installation-alarme-… » / « installation-videosurveillance-… »: those
+    // keywords belong to the two city pages of Saint-Mathieu-de-Tréviers (see the Saint-Gély-du-Fesc entry below).
+    slug: "alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers",
+    // Only on /realisations: the homepage keeps its 6 projects (see the Mauguio entry).
+    homepage: false,
+    title: "Alarme Ajax et 3 caméras 4K pour une maison à Saint-Mathieu-de-Tréviers",
+    tags: ["Alarme", "Vidéosurveillance"],
+    year: "2026",
+    city: "Saint-Mathieu-de-Tréviers",
+    location: "Saint-Mathieu-de-Tréviers (34 - Hérault)",
+    // Cropped on the right and at the bottom: the original showed the client's swimsuit drying on the fence.
+    image: {
+      src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/detecteur-mouvement-exterieur-photo-ajax-maison-saint-mathieu-de-treviers.webp",
+      alt: "Détecteur de mouvement extérieur Ajax avec prise de photo, fixé sur un mur ocre d'une maison à Saint-Mathieu-de-Tréviers (Hérault)",
+      width: 975,
+      height: 1300,
+    },
+    // Keeps the whole detector in the 4:3 card on /realisations.
+    coverPosition: "50% 62%",
+    // Facts from the user (2026-12-11): alarm + video surveillance in a client's house; motion detectors with
+    // photo capture; « jusqu'à 10 points d'entrée » with opening contacts; 3 Ajax cameras, 8 MP / 4K; a recorder
+    // that records every movement; on the cameras, motion detection and an intrusion line — if someone crosses
+    // it, a command is sent to the siren, which goes off; an existing alarm was replaced.
+    // ⚠️ The old alarm's brand was dictated as « diagramme » → written « Diagral » (to confirm with the user).
+    // From the photos: an outdoor photo motion detector, two indoor ones, two turret cameras, and an Ajax keypad
+    // fixed outdoors (the keypad was not mentioned by the user).
+    // NOT given: the exact number of entry points (« jusqu'à 10 » kept as dictated), the hub, the siren model,
+    // the recorder model — so no `products` yet (never guess a reference).
+    page: {
+      metaTitle: "Alarme Ajax et caméras 4K à Saint-Mathieu-de-Tréviers | Alarme Occitanie",
+      metaDescription:
+        "Réalisation à Saint-Mathieu-de-Tréviers (34) : alarme Ajax avec détecteurs à prise de photo et 3 caméras 4K dans une maison, en remplacement d'une alarme Diagral.",
+      client: "Particulier",
+      intro:
+        "Remplacement d'une alarme Diagral par une alarme Ajax dans une maison à Saint-Mathieu-de-Tréviers, complétée par 3 caméras Ajax 8 MP (4K) et un enregistreur. Si quelqu'un franchit la ligne d'intrusion tracée sur une caméra, la sirène se déclenche.",
+      besoin:
+        "Cette maison de Saint-Mathieu-de-Tréviers était équipée d'une alarme Diagral. Le client souhaitait la remplacer et faire installer de la vidéosurveillance.",
+      intervention: [
+        "Remplacement de l'alarme Diagral en place par une alarme Ajax.",
+        "Détecteurs de mouvement avec prise de photo, à l'intérieur comme à l'extérieur.",
+        "Détecteurs d'ouverture sur les points d'entrée de la maison, jusqu'à 10.",
+        "Pose de 3 caméras Ajax 8 MP (4K).",
+        "Enregistreur qui enregistre tous les mouvements.",
+        "Détection de mouvement et ligne d'intrusion sur les caméras : si quelqu'un franchit la ligne, une commande est envoyée à la sirène, qui se déclenche.",
+        "Clavier à code posé à l'extérieur de la maison.",
+      ],
+      faq: [
+        {
+          question: "À quoi sert un détecteur de mouvement avec prise de photo ?",
+          answer:
+            "C'est un détecteur de mouvement équipé d'un appareil photo : quand il se déclenche, il prend une photo de ce qui se passe devant lui. Dans cette maison de Saint-Mathieu-de-Tréviers, nous en avons posé à l'intérieur et à l'extérieur.",
+        },
+        {
+          question: "Qu'est-ce qu'une ligne d'intrusion sur une caméra de surveillance ?",
+          answer:
+            "C'est une limite tracée dans l'image de la caméra. Sur cette installation, si quelqu'un la franchit, une commande est envoyée à la sirène de l'alarme, qui se déclenche.",
+        },
+        {
+          question: "Peut-on remplacer une alarme Diagral par une alarme Ajax ?",
+          answer:
+            "Oui. À Saint-Mathieu-de-Tréviers, nous avons remplacé l'alarme Diagral en place par une alarme Ajax, avec des détecteurs de mouvement à prise de photo et des détecteurs d'ouverture sur les points d'entrée de la maison.",
+        },
+      ],
+      brands: [brands.ajax],
+      photos: [
+        {
+          src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/camera-ajax-4k-facade-maison-saint-mathieu-de-treviers.webp",
+          alt: "Caméra Ajax 4K fixée sur la façade d'une maison à Saint-Mathieu-de-Tréviers, au-dessus d'un toit de tuiles",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/detecteur-mouvement-photo-ajax-angle-piece-saint-mathieu-de-treviers.webp",
+          alt: "Détecteur de mouvement Ajax avec prise de photo, dans l'angle d'une pièce d'une maison à Saint-Mathieu-de-Tréviers",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/camera-ajax-4k-sous-toiture-maison-saint-mathieu-de-treviers.webp",
+          alt: "Caméra Ajax 4K posée sous le bord du toit d'une maison à Saint-Mathieu-de-Tréviers",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/detecteur-mouvement-photo-ajax-mur-pierre-saint-mathieu-de-treviers.webp",
+          alt: "Détecteur de mouvement Ajax avec prise de photo, posé dans un angle près d'un mur en pierre, à Saint-Mathieu-de-Tréviers",
+          width: 1200,
+          height: 1600,
+        },
+        {
+          src: "/images/realisations/alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers/clavier-exterieur-ajax-maison-saint-mathieu-de-treviers.webp",
+          alt: "Clavier à code Ajax fixé sur un mur extérieur d'une maison à Saint-Mathieu-de-Tréviers",
+          width: 1200,
+          height: 1600,
+        },
+      ],
+    },
+  },
   {
     // Slug and meta title deliberately NOT « installation-videosurveillance-… »: that keyword belongs to the
     // city page (/installation-videosurveillance-lunel), see the Saint-Gély-du-Fesc entry below.

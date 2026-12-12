@@ -13,10 +13,11 @@ export function VilleNeeds({ title, city, items }: { title: string; city: string
       <div className="mx-auto grid max-w-[75rem] grid-cols-2 items-center gap-16 max-[901px]:grid-cols-1 max-[901px]:gap-10">
         <div>
           <h2 className="mb-5 font-poppins text-[2.2rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] max-[769px]:text-[1.6rem]">
-            {/* The city name stays in one piece: a hyphenated name (Palavas-les-Flots) must not break at a hyphen. */}
+            {/* The city name stays in one piece: a hyphenated name (Palavas-les-Flots) must not break at a hyphen,
+                unless it is wider than the screen (inline-block + max-w-full, see VilleHero). */}
             {title.split(city).map((part, i) => (
               <Fragment key={i}>
-                {i > 0 && <span className="whitespace-nowrap">{city}</span>}
+                {i > 0 && <span className="inline-block max-w-full">{city}</span>}
                 {part}
               </Fragment>
             ))}

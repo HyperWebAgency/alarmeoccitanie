@@ -1,13 +1,14 @@
-// City pages ("Installation d'alarme à <Ville>", "Installation de vidéosurveillance à <Ville>") + the
+// City pages ("Installation d'alarme à <Ville>", "Installation de vidéosurveillance à <Ville>", and the brand
+// page "Installation d'alarme Ajax à Montpellier", built on the same template) + the
 // "Zones d'intervention" hub that lists them. One entry per city, one `pages` entry per service:
 // each page is served at /<service slug prefix>-<city slug> (e.g. /installation-alarme-anduze).
 // The shared sections are written once per service; each city adds its own local copy and real photos
 // (no pages that only swap the city name — Google treats those as doorway pages).
 
 import type { FaqItem } from "./faq";
-import type { Photo } from "./realisations";
+import { products, type Photo, type Product } from "./realisations";
 
-export type VilleService = "alarme" | "videosurveillance";
+export type VilleService = "alarme" | "videosurveillance" | "alarmeAjax";
 
 // The homepage hero photo: the default hero background of every city page that doesn't set its own `image`.
 const homeHeroImage: Photo = {
@@ -50,6 +51,23 @@ export const villeServices = {
       "Devis et déplacement gratuits",
     ],
   },
+  // Brand page on the city template (user, 2026-12-11): /installation-alarme-ajax-montpellier. One page only —
+  // no « alarme Ajax <ville> » copies of the city pages (doorway pages).
+  alarmeAjax: {
+    label: "Alarme Ajax",
+    slugPrefix: "installation-alarme-ajax",
+    projet: "d'alarme Ajax",
+    sujet: "l'alarme Ajax",
+    heroImage: homeHeroImage,
+    // The alarme page's selling points (all confirmed claims).
+    sellingPoints: [
+      "Sans engagement et sans abonnement",
+      "Garantie sur tout le matériel installé",
+      "Entreprise locale, SAV disponible 7/7",
+      "Alerte à distance sur smartphone",
+      "Devis et déplacement gratuits",
+    ],
+  },
 } satisfies Record<VilleService, { label: string; slugPrefix: string; projet: string; sujet: string; heroImage: Photo; sellingPoints: string[] }>;
 
 export type VilleNeed = { icon: string; title: string; text: string };
@@ -73,6 +91,11 @@ export type VillePage = {
   intervention?: { title: string; text: string };
   // "Ce que recherchaient nos clients…" section (same layout as the homepage one), written for this city.
   needs?: { title: string; items: VilleNeed[] };
+  // Several jobs shown as cards (same cards as /realisations), right under the client logos: for a page that
+  // presents jobs done in several towns (the Ajax page). `slugs` from src/lib/realisations.ts, in display order.
+  projects?: { title: string; text: string; slugs: string[] };
+  // Equipment section (same product cards as the job pages' « Le matériel installé »).
+  products?: { title: string; items: Product[]; link?: { label: string; href: string } };
   // City FAQ (accordion + FAQPage JSON-LD). Sourced figures only (SSMSI, INSEE, CNIL…), year and level stated
   // in the answer; questions must differ from the homepage FAQ, the réalisations and the city's other page.
   faq?: FaqItem[];
@@ -400,10 +423,12 @@ const allVilles: Ville[] = [
           title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Palavas-les-Flots",
           items: [
             {
-              icon: "/images/icons/commerce.svg",
-              // Not « Montrer aux clients qu'ils sont filmés » (user, 2026-12-11: "a bit weird").
-              title: "Dissuader le vol dès l'entrée du commerce",
-              text: "Une caméra à l'entrée et un écran qui affiche son image en direct. À Palavas-les-Flots, nous avons équipé un commerce de cette façon.",
+              // Not « Montrer aux clients qu'ils sont filmés » (user, 2026-12-11: "a bit weird"), and not a
+              // commerce-only heading either (same day, about Lunel: a pro-only need makes "everybody think we
+              // do professional work only").
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Dissuader le vol, à la maison comme au commerce",
+              text: "Une caméra visible dès l'entrée, chez un particulier comme chez un professionnel. À Palavas-les-Flots, nous avons aussi installé à l'entrée d'un commerce un écran qui affiche l'image en direct.",
             },
             {
               icon: "/images/icons/acces-a-distance-camera.svg",
@@ -477,9 +502,11 @@ const allVilles: Ville[] = [
           title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Lunel",
           items: [
             {
-              icon: "/images/icons/entrepot.svg",
-              title: "Savoir qui s'approche de ses locaux",
-              text: "Des caméras sur les façades et aux entrées : à Lunel, nous en avons posé 6 pour une entreprise qui constatait des visites suspectes.",
+              // Needs speak to homes AND businesses (user, 2026-12-11: « Savoir qui s'approche de ses locaux »
+              // made "everybody think we do professional work only"), even though the Lunel job was for a company.
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Savoir qui s'approche de sa maison ou de ses locaux",
+              text: "Des caméras aux entrées et autour du bâtiment, chez un particulier comme chez un professionnel. À Lunel, nous en avons posé 6 pour un client qui constatait des visites suspectes.",
             },
             {
               icon: "/images/icons/intrusion.svg",
@@ -534,6 +561,257 @@ const allVilles: Ville[] = [
       },
     },
   },
+  {
+    slug: "saint-mathieu-de-treviers",
+    name: "Saint-Mathieu-de-Tréviers",
+    department: "Hérault (34)",
+    realisations: ["alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers"],
+    // Two pages for Saint-Mathieu-de-Tréviers (user, 2026-12-11): alarme and vidéosurveillance.
+    // Both speak to homes AND businesses (user, same day), though the job there was in a house.
+    pages: {
+      alarme: {
+        metaTitle: "Installation Alarme à Saint-Mathieu-de-Tréviers | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation d'alarme à Saint-Mathieu-de-Tréviers (34), pour particuliers et professionnels : remplacement ou pose d'un système neuf, détecteurs à prise de photo, alerte sur smartphone. Devis gratuit.",
+        h1: "Installation d'alarme à Saint-Mathieu-de-Tréviers",
+        intro:
+          // What we do, for the keyword — no mention of the job here (user, 2026-12-09): the job has its own section.
+          "Installation d'alarme à Saint-Mathieu-de-Tréviers, pour les particuliers comme pour les professionnels. Nous remplaçons votre ancienne alarme ou posons un système neuf, avec détecteurs de mouvement à prise de photo, détecteurs d'ouverture et alerte sur votre smartphone.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur alarme à Saint-Mathieu-de-Tréviers",
+          items: [
+            {
+              icon: "/images/icons/alarme-intrusion.svg",
+              title: "Une alarme qui prend une photo quand elle se déclenche",
+              text: "Des détecteurs de mouvement avec prise de photo, à l'intérieur comme à l'extérieur.",
+            },
+            {
+              icon: "/images/icons/intrusion.svg",
+              title: "Protéger chaque point d'entrée",
+              text: "Un détecteur d'ouverture sur les portes et les fenêtres : à Saint-Mathieu-de-Tréviers, nous en avons protégé jusqu'à 10 sur une même installation.",
+            },
+            {
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Pour la maison comme pour les locaux professionnels",
+              text: "Une installation adaptée à chaque lieu, que nous posons neuve ou en remplacement d'une ancienne alarme.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Saint-Mathieu-de-Tréviers",
+              text: "Basés à Castelnau-le-Lez, nous intervenons à Saint-Mathieu-de-Tréviers dans la semaine, avec un devis et un déplacement gratuits.",
+            },
+          ],
+        },
+        // Written for this page (no brands, like Mauguio), from the facts of the Saint-Mathieu-de-Tréviers project.
+        intervention: {
+          title: "Une alarme avec détecteurs à prise de photo dans une maison à Saint-Mathieu-de-Tréviers",
+          text: "Dans cette maison de Saint-Mathieu-de-Tréviers, nous avons remplacé l'alarme en place par un système neuf : des détecteurs de mouvement avec prise de photo et des détecteurs d'ouverture sur les points d'entrée, jusqu'à 10. L'alarme fonctionne avec les 3 caméras de la maison : si quelqu'un franchit la ligne d'intrusion, la sirène se déclenche.",
+        },
+        // Sourced (city-faq-researcher, 2026-12-11; figures re-checked in the downloaded files): SSMSI 2025
+        // commune file (34276: 13 / 9 / 6 burglaries in 2023–2025, 27 in 2018, 2 139 dwellings, 6 = lowest since
+        // 2016) and département file, Insee dossier complet COM-34276 (LOG T3 RP2023: 1 622 houses out of 2 181
+        // dwellings; LOG T5: 924 of 2 040 main residences with 5 rooms or more), ministère de l'Intérieur
+        // « Ma Sécurité » (what to do after a burglary). The vidéosurveillance page uses other figures on purpose.
+        // To confirm with the user: the detector's photo is viewable on the smartphone (question 3).
+        faq: [
+          {
+            question: "Y a-t-il beaucoup de cambriolages à Saint-Mathieu-de-Tréviers ?",
+            answer:
+              "Non, moins qu'en moyenne : 6 cambriolages de logement y ont été enregistrés en 2025, soit environ 2,8 pour 1 000 logements, contre 6,3 dans l'Hérault et 5,6 en France, selon les chiffres du ministère de l'Intérieur. C'est le nombre le plus bas enregistré dans la commune depuis 2016, première année publiée. Sur une commune de cette taille, il varie toutefois beaucoup d'une année à l'autre : 13 en 2023, 9 en 2024, et jusqu'à 27 en 2018.",
+          },
+          {
+            question: "Quelle alarme choisir pour une maison ?",
+            answer:
+              "Une alarme qui surveille à la fois les accès et l'intérieur : des détecteurs d'ouverture sur les portes et fenêtres, des détecteurs de mouvement dans les pièces, une sirène et des alertes sur votre smartphone. Le nombre de détecteurs dépend ensuite du nombre d'accès et de pièces. À Saint-Mathieu-de-Tréviers, près de trois logements sur quatre sont des maisons (74,4 % en 2023 selon l'Insee, contre 46,9 % dans l'Hérault), et 45,3 % des résidences principales comptent 5 pièces ou plus, contre 27,6 % dans le département.",
+          },
+          {
+            question: "Que faire si mon alarme se déclenche pendant mon absence ?",
+            answer:
+              "Vérifiez d'abord sur votre smartphone ce qui l'a déclenchée, grâce à la photo prise par le détecteur de mouvement si votre alarme en est équipée, ou à l'image de vos caméras. S'il s'agit d'une intrusion, appelez le 17 immédiatement, comme le recommande le ministère de l'Intérieur. Une fois chez vous, ne touchez à rien, sans nettoyer ni ranger, afin de préserver les traces pour les forces de l'ordre. Vous pourrez ensuite porter plainte en ligne ou sur place.",
+          },
+          {
+            question: "Intervenez-vous à Saint-Mathieu-de-Tréviers pour installer une alarme ?",
+            answer:
+              "Oui : à Saint-Mathieu-de-Tréviers, nous avons remplacé l'ancienne alarme d'une maison par un système neuf, avec des détecteurs de mouvement qui prennent une photo, des détecteurs d'ouverture protégeant jusqu'à 10 points d'entrée et une sirène. Basés à Castelnau-le-Lez, nous venons en général dans la semaine, le jour même en cas d'urgence, avec un devis et un déplacement gratuits. Pour une maison, la pose prend d'une demi-journée à une journée, jusqu'à 3 jours selon le projet ; pour un local professionnel, tout dépend du projet et du matériel. Aucun abonnement n'est obligatoire.",
+          },
+        ],
+      },
+      videosurveillance: {
+        metaTitle: "Installation Vidéosurveillance à Saint-Mathieu-de-Tréviers | Devis Gratuit | Alarme Occitanie",
+        metaDescription:
+          "Installation de vidéosurveillance à Saint-Mathieu-de-Tréviers (34), pour particuliers et professionnels : caméras jusqu'en 4K, enregistreur et images en direct sur smartphone. Devis gratuit.",
+        h1: "Installation de vidéosurveillance à Saint-Mathieu-de-Tréviers",
+        intro:
+          "Installation de vidéosurveillance à Saint-Mathieu-de-Tréviers, pour votre maison comme pour vos locaux professionnels. Nous posons des caméras de surveillance jusqu'en 4K, avec enregistreur, détection de mouvement et images en direct sur votre smartphone.",
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Saint-Mathieu-de-Tréviers",
+          items: [
+            {
+              icon: "/images/icons/videosurveillance.svg",
+              title: "Des images nettes, jusqu'en 4K",
+              text: "Des caméras 8 MP (4K) : à Saint-Mathieu-de-Tréviers, nous en avons posé 3 sur une même propriété.",
+            },
+            {
+              icon: "/images/icons/intrusion.svg",
+              title: "Faire sonner la sirène si quelqu'un franchit une limite",
+              text: "Une ligne d'intrusion est tracée dans l'image de la caméra : si quelqu'un la franchit, la sirène se déclenche.",
+            },
+            {
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Retrouver ce qui s'est passé, chez soi comme au travail",
+              text: "Un enregistreur conserve tous les mouvements détectés par les caméras, chez un particulier comme chez un professionnel.",
+            },
+            {
+              icon: "/images/icons/installateur-local.svg",
+              title: "Un installateur proche de Saint-Mathieu-de-Tréviers",
+              text: "Basés à Castelnau-le-Lez, nous nous déplaçons à Saint-Mathieu-de-Tréviers dans la semaine. Devis et déplacement gratuits, sans abonnement obligatoire.",
+            },
+          ],
+        },
+        intervention: {
+          title: "3 caméras 4K reliées à l'alarme d'une maison à Saint-Mathieu-de-Tréviers",
+          text: "Nous avons posé 3 caméras 8 MP (4K) sur cette maison de Saint-Mathieu-de-Tréviers, avec un enregistreur qui enregistre tous les mouvements. Les caméras détectent les mouvements et surveillent une ligne d'intrusion : si quelqu'un la franchit, une commande est envoyée à la sirène de l'alarme, qui se déclenche.",
+        },
+        // Sourced (city-faq-researcher, 2026-12-11; figures re-checked): SSMSI 2025 commune file (34276: 9 / 6 / 5
+        // thefts from vehicles in 2023–2025, population 4 979) and département file, Insee dossier complet
+        // COM-34276 (LOG T12: 55,0 % of households with 2 cars or more; LOG T13: 79,2 % of main residences with
+        // a reserved parking space), CNIL « chez soi », article 427 of the Code de procédure pénale (free proof).
+        faq: [
+          {
+            question: "Les vols dans les voitures sont-ils fréquents à Saint-Mathieu-de-Tréviers ?",
+            answer:
+              "Assez peu : 5 vols dans des véhicules y ont été enregistrés en 2025, soit environ 1 pour 1 000 habitants, contre 5,4 dans l'Hérault et 3,4 en France, selon les chiffres du ministère de l'Intérieur. Les voitures y sont pourtant nombreuses : 55 % des ménages en ont au moins deux, contre 31,9 % dans l'Hérault, et 79,2 % des résidences principales disposent d'un garage, d'un box ou d'une place réservée (Insee, 2023). Selon la CNIL, une caméra peut surveiller cet emplacement s'il se trouve sur votre propriété.",
+          },
+          {
+            question: "Une caméra 4K, c'est combien de mégapixels ?",
+            answer:
+              "Environ 8 mégapixels : une image 4K, ou Ultra HD, mesure 3840 × 2160 pixels, soit près de 8,3 millions de pixels. C'est quatre fois plus qu'une image Full HD (1920 × 1080 pixels, environ 2 MP) et plus de deux fois plus qu'une caméra 4 MP. Sur un enregistrement, vous pouvez donc zoomer davantage sur une partie de l'image, par exemple une silhouette au fond du terrain, avant qu'elle ne devienne floue.",
+          },
+          {
+            question: "Une vidéo de surveillance peut-elle servir de preuve en cas de vol ?",
+            answer:
+              "Oui. En matière pénale, la preuve est en principe libre : selon le Code de procédure pénale, une infraction peut être établie par tout mode de preuve, et le juge en apprécie la valeur après un débat contradictoire. Les images de vos caméras peuvent donc appuyer votre plainte, aux côtés des constatations des enquêteurs, pour un vol comme pour une dégradation. Pensez à mentionner l'enregistrement au moment de porter plainte, en ligne ou sur place.",
+          },
+          {
+            question: "Avez-vous déjà installé des caméras de surveillance à Saint-Mathieu-de-Tréviers ?",
+            answer:
+              "Oui : dans une maison de Saint-Mathieu-de-Tréviers, nous avons posé 3 caméras 8 MP (4K) et un enregistreur qui enregistre chaque mouvement. Les caméras détectent les mouvements et le franchissement d'une ligne d'intrusion : si quelqu'un la traverse, la sirène de l'alarme se déclenche. Basés à Castelnau-le-Lez, nous intervenons en général dans la semaine, le jour même en cas d'urgence, avec un devis et un déplacement gratuits. Pour un commerce ou une entreprise, la durée de pose dépend du projet, du matériel et du nombre de caméras. Vous suivez vos images sur smartphone, sans abonnement obligatoire.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "montpellier",
+    name: "Montpellier",
+    department: "Hérault (34)",
+    // The jobs done in Montpellier itself (shown on the Zones d'intervention hub). The Ajax page below lists
+    // its own jobs in `projects`: none of the Ajax alarms was installed in Montpellier itself.
+    realisations: ["installation-videosurveillance-primeur-montpellier", "installation-videosurveillance-residence-montpellier"],
+    pages: {
+      // « Installation alarme Ajax à Montpellier » (user, 2026-12-11: a page "où on va parler de toutes nos
+      // installations Ajax, où on va mettre nos installations Ajax"). Checked the same day with the SEO coach
+      // (compact-keywords-coach) against the live Google results: build it, as a sales page for Ajax
+      // installation with the jobs as proof; « Installation » in URL / title / H1; « Sans Abonnement » in the
+      // title because no competing title has it; never claim a job in Montpellier itself (« et autour »).
+      // Not on the page until the user confirms them: any « installateur agréé / certifié Ajax » claim, a
+      // guarantee specific to Ajax, prices. Never « sans fil ».
+      alarmeAjax: {
+        metaTitle: "Installation Alarme Ajax à Montpellier | Sans Abonnement | Alarme Occitanie",
+        metaDescription:
+          "Installation d'alarme Ajax à Montpellier et dans l'Hérault : installateur basé à Castelnau-le-Lez, sans abonnement, alertes sur smartphone. Devis gratuit.",
+        h1: "Installation d'alarme Ajax à Montpellier",
+        intro:
+          "Installation d'alarme Ajax à Montpellier et dans les communes autour, pour les particuliers comme pour les professionnels. Basés à Castelnau-le-Lez, nous posons et réglons la centrale, les détecteurs et les sirènes, et vous recevez les alertes sur votre smartphone, sans abonnement.",
+        // Every job on the site that involves an Ajax alarm. Anduze last: there the cameras were connected to an
+        // Ajax alarm the client already had (not an Ajax installation) — the text says so.
+        projects: {
+          title: "Nos installations d'alarmes Ajax autour de Montpellier",
+          text: "Cinq alarmes Ajax posées dans des maisons de l'Hérault et du Gard, et des caméras reliées à l'alarme Ajax qu'un client avait déjà. Chaque projet présente le besoin du client, notre intervention et les photos du chantier.",
+          slugs: [
+            "alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers",
+            "installation-cameras-hikvision-alarme-ajax-prades-le-lez",
+            "installation-camera-alarme-maison-mauguio",
+            "installation-cameras-dahua-alarme-ajax-villa-montbazin",
+            "installation-alarme-videosurveillance-maison-corconne",
+            "installation-8-cameras-surveillance-villa-anduze",
+          ],
+        },
+        // Each point comes from one of the jobs above; wording for homes AND businesses (user, 2026-12-11).
+        needs: {
+          title: "Ce que recherchaient nos clients pour leur alarme Ajax",
+          items: [
+            {
+              icon: "/images/icons/alarme-intrusion.svg",
+              title: "Remplacer une ancienne alarme",
+              text: "Nous remplaçons l'ancien système par une alarme Ajax : nous l'avons fait à Montbazin, à Prades-le-Lez et à Saint-Mathieu-de-Tréviers.",
+            },
+            {
+              icon: "/images/icons/tranquillite.svg",
+              title: "Être protégé rapidement après un vol",
+              text: "À Mauguio, un propriétaire nous a appelés la semaine même de son vol : son alarme Ajax protège depuis toutes les entrées et le parking de sa maison.",
+            },
+            {
+              icon: "/images/icons/particulier-professionnel.svg",
+              title: "Voir en photo ce qui a déclenché l'alarme",
+              text: "Des détecteurs de mouvement avec prise de photo, à l'intérieur comme à l'extérieur, pour une maison comme pour un local professionnel.",
+            },
+            {
+              icon: "/images/icons/videosurveillance.svg",
+              title: "Une alarme qui fonctionne avec les caméras",
+              text: "À Saint-Mathieu-de-Tréviers, la sirène se déclenche si quelqu'un franchit la ligne d'intrusion d'une caméra. À Anduze, 8 caméras sont reliées à l'alarme Ajax du client.",
+            },
+          ],
+        },
+        // Only products already confirmed for at least one of the jobs above (see the catalogue).
+        products: {
+          title: "Le matériel Ajax que nous installons",
+          items: [
+            products.ajaxHub4g,
+            products.ajaxKeypad,
+            products.ajaxMotionProtect,
+            products.ajaxDoorProtect,
+            products.ajaxMotionCamOutdoor,
+            products.ajaxStreetSiren,
+            products.ajaxHomeSiren,
+            products.ajaxSpaceControl,
+          ],
+          // The whole Ajax range is on its own page (src/lib/ajax.ts).
+          link: { label: "Voir tout le matériel Ajax", href: "/materiel-ajax" },
+        },
+        // Answers built only from confirmed business facts and from the facts of the job pages — no price, no
+        // technical claim about Ajax equipment (those need Ajax's official documentation). The coach's other
+        // questions (price, working without internet, pets, DIY, Ajax vs Somfy) wait for the user's facts.
+        faq: [
+          {
+            question: "Faut-il un abonnement pour une alarme Ajax ?",
+            answer:
+              "Non, aucun abonnement n'est obligatoire. Une fois votre alarme Ajax installée et mise en service, les alertes arrivent directement sur votre smartphone, où que vous soyez. Le devis et le déplacement sont gratuits.",
+          },
+          {
+            question: "Combien de temps dure l'installation d'une alarme Ajax ?",
+            answer:
+              "D'une demi-journée à une journée pour une maison, et jusqu'à 3 jours selon le projet. Pour un local professionnel, la durée dépend du projet et de la quantité de matériel à poser. Nous intervenons en général dans la semaine, et le jour même en cas d'urgence.",
+          },
+          {
+            question: "Peut-on remplacer son ancienne alarme par une alarme Ajax ?",
+            answer:
+              "Oui. À Montbazin, nous avons remplacé une ancienne alarme Risco par une alarme Ajax, à Prades-le-Lez une alarme Somfy hors service, et à Saint-Mathieu-de-Tréviers une alarme Diagral. Nous nous déplaçons gratuitement pour voir l'installation en place avant de vous envoyer un devis.",
+          },
+          {
+            question: "Une alarme Ajax peut-elle fonctionner avec des caméras de surveillance ?",
+            answer:
+              "Oui. À Saint-Mathieu-de-Tréviers, nous avons posé 3 caméras Ajax avec l'alarme : si quelqu'un franchit la ligne d'intrusion d'une caméra, la sirène se déclenche. À Anduze, nous avons relié 8 caméras de surveillance à l'alarme Ajax que le client avait déjà.",
+          },
+          {
+            question: "Intervenez-vous à Montpellier pour installer une alarme Ajax ?",
+            answer:
+              "Oui. Basés à Castelnau-le-Lez, aux portes de Montpellier, nous intervenons à Montpellier et dans les communes autour, dans l'Hérault comme dans le Gard. Nos dernières alarmes Ajax ont été posées à Saint-Mathieu-de-Tréviers, Prades-le-Lez, Mauguio, Montbazin et Corconne. Le devis et le déplacement sont gratuits.",
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export const villes = allVilles.filter((v) => !v.hidden);
@@ -553,3 +831,6 @@ export const villePages = villes.flatMap((ville) =>
     page: ville.pages[service]!,
   })),
 );
+
+// The « Installation d'alarme Ajax à Montpellier » page, for internal links (brands paragraph).
+export const alarmeAjaxHref = villePages.find((p) => p.service === "alarmeAjax")?.href;

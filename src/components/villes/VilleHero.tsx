@@ -37,8 +37,10 @@ function HeroTitle({ text }: { text: string }) {
     <>
       {text.slice(0, cut)}
       <br className="max-md:hidden" />{" "}
-      {/* « à <Ville> » stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen. */}
-      <span className="whitespace-nowrap">
+      {/* « à <Ville> » stays in one piece: a hyphenated name (Saint-Gély-du-Fesc) must not break at a hyphen.
+          inline-block + max-w-full, not nowrap: the name moves to the next line as a whole, and only wraps at a
+          hyphen when it is wider than the screen (Saint-Mathieu-de-Tréviers on a small phone). */}
+      <span className="inline-block max-w-full">
         à{"\u00A0"}
         {text.slice(cut + 3)}
       </span>

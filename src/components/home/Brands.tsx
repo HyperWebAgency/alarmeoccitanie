@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { alarmeAjaxHref } from "@/lib/villes";
 import { StatCounter } from "./StatCounter";
 
 type Logo = { src: string; alt: string; width: number; height: number };
@@ -69,7 +71,7 @@ function LogoColumn({ logos, direction }: { logos: Logo[]; direction: "up" | "do
 // "Les marques qu'on maîtrise" — scrolling logo columns either side of the copy, copied
 // from zozo's video-surveillance page (the brand to exclude per the brief isn't present
 // in this block to begin with — see final report).
-export function Brands() {
+export function Brands({ ajaxLink = true }: { ajaxLink?: boolean }) {
   return (
     <section className="bg-white px-16 py-20 [line-height:normal] max-[1001px]:px-6 max-[1001px]:py-12">
       <div className="mx-auto flex max-w-[75rem] items-center gap-16 max-[1001px]:flex-wrap max-[1001px]:justify-center max-[1001px]:gap-x-4 max-[1001px]:gap-y-8 max-[1001px]:text-center">
@@ -78,12 +80,25 @@ export function Brands() {
         {/* Desktop: the copy sits in the upper part of the column instead of its vertical middle. */}
         <div className="min-w-[17.5rem] flex-1 self-start pt-6 text-center max-[1001px]:order-[-1] max-[1001px]:self-auto max-[1001px]:pt-0 max-[1001px]:min-w-0 max-[1001px]:flex-[1_1_100%]">
           <h2 className="mb-6 font-poppins text-[2.2rem] leading-[1.2] font-bold tracking-[-0.5px] text-[#1a1a1a] max-[1001px]:text-[1.5rem]">
-            Les marques qu&apos;on <span className="font-bold text-gold-dark">maîtrise</span>
+            {/* One colour for the whole heading: no gold on « maîtrise » (user, 2026-12-11). */}
+            Les marques qu&apos;on maîtrise
           </h2>
           <p className="text-[0.95rem] leading-[1.7] text-[#666]">
             Nous travaillons exclusivement avec les leaders du secteur de la sécurité. De la vidéosurveillance
-            Hikvision et Dahua aux systèmes d&apos;alarme Ajax, chaque marque est sélectionnée pour sa fiabilité et
-            ses performances.
+            Hikvision et Dahua aux{" "}
+            {/* Internal link to the « Installation d'alarme Ajax à Montpellier » page (SEO coach, 2026-12-11): one
+                click from the homepage and from every city page. */}
+            {ajaxLink && alarmeAjaxHref ? (
+              <Link
+                href={alarmeAjaxHref}
+                className="font-medium text-[#2d2d2d] underline underline-offset-2 transition-colors duration-300 hover:text-gold-dark"
+              >
+                systèmes d&apos;alarme Ajax
+              </Link>
+            ) : (
+              <>systèmes d&apos;alarme Ajax</>
+            )}
+            , chaque marque est sélectionnée pour sa fiabilité et ses performances.
           </p>
 
           <dl className="mt-10 grid grid-cols-3 divide-x divide-[#e5e7eb] max-[1001px]:mt-8">
