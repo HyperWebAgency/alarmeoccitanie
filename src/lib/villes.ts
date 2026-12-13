@@ -491,15 +491,18 @@ const allVilles: Ville[] = [
     // Vidéosurveillance only for Lunel (user, 2026-12-11: « Installation vidéosurveillance Lunel »).
     pages: {
       videosurveillance: {
+        // Two more keywords asked by the user (2026-12-13) on top of the main one: « installateur
+        // vidéosurveillance » and « installation caméra sécurité à Lunel ». The title, the H1 and the URL keep the
+        // main one; the description, the hero text, the needs heading and its last point carry the two others.
         metaTitle: "Installation Vidéosurveillance à Lunel | Devis Gratuit | Alarme Occitanie",
         metaDescription:
-          "Installation de vidéosurveillance à Lunel (34) : caméras de surveillance pour maison, commerce et entreprise, images à distance et alertes sur smartphone. Devis gratuit.",
+          "Installateur de vidéosurveillance à Lunel (34) : installation de caméras de sécurité pour maison, commerce et entreprise, alertes sur smartphone. Devis gratuit.",
         h1: "Installation de vidéosurveillance à Lunel",
         intro:
           // What we do, for the keyword — no mention of the job here (user, 2026-12-09): the job has its own section.
-          "Installation de vidéosurveillance à Lunel, pour votre maison, votre commerce ou votre entreprise. Nous posons et mettons en service vos caméras de surveillance, avec vos images en direct sur votre smartphone et une alerte dès qu'un mouvement est détecté.",
+          "Installation de vidéosurveillance à Lunel, pour votre maison, votre commerce ou votre entreprise. Installateur de vidéosurveillance, nous posons et mettons en service vos caméras de sécurité, avec vos images en direct sur votre smartphone et une alerte dès qu'un mouvement est détecté.",
         needs: {
-          title: "Ce que recherchaient nos clients pour leur caméra de surveillance à Lunel",
+          title: "Ce que recherchaient nos clients pour l'installation de leur caméra de sécurité à Lunel",
           items: [
             {
               // Needs speak to homes AND businesses (user, 2026-12-11: « Savoir qui s'approche de ses locaux »
@@ -520,7 +523,7 @@ const allVilles: Ville[] = [
             },
             {
               icon: "/images/icons/installateur-local.svg",
-              title: "Un installateur proche de Lunel",
+              title: "Un installateur de vidéosurveillance proche de Lunel",
               text: "Basés à Castelnau-le-Lez, nous intervenons à Lunel dans la semaine, avec un devis et un déplacement gratuits.",
             },
           ],
@@ -718,8 +721,9 @@ const allVilles: Ville[] = [
       // guarantee specific to Ajax, prices. Never « sans fil ».
       alarmeAjax: {
         metaTitle: "Installation Alarme Ajax à Montpellier | Sans Abonnement | Alarme Occitanie",
+        // No « basé à Castelnau-le-Lez » in this description (user, 2026-12-13: "I don't want it to appear").
         metaDescription:
-          "Installation d'alarme Ajax à Montpellier et dans l'Hérault : installateur basé à Castelnau-le-Lez, sans abonnement, alertes sur smartphone. Devis gratuit.",
+          "Installation d'alarme Ajax à Montpellier pour votre maison ou vos locaux : alertes sur smartphone, sans abonnement. 20 ans d'expérience, devis gratuit.",
         h1: "Installation d'alarme Ajax à Montpellier",
         intro:
           "Installation d'alarme Ajax à Montpellier et dans les communes autour, pour les particuliers comme pour les professionnels. Basés à Castelnau-le-Lez, nous posons et réglons la centrale, les détecteurs et les sirènes, et vous recevez les alertes sur votre smartphone, sans abonnement.",
