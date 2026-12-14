@@ -109,6 +109,12 @@ export type Ville = {
   hidden?: boolean;
   // Projects done in or near the city (slugs from src/lib/realisations.ts), linked from its pages and the hub.
   realisations: string[];
+  // Picture of the town for its card on /zones-intervention: with one, the card takes the photo design (user,
+  // 2026-12-12) — photo on the top 30 % with the town's name on it, the rest below. `position` = which part of
+  // the photo shows in that wide strip (CSS object-position). `credit` = photographer and licence of a picture
+  // taken from Wikimedia Commons under a CC BY / BY-SA licence, which asks for that credit. It is NOT printed on
+  // the card any more (user had the tags removed, 2026-12-13) and is not shown anywhere on the site for now.
+  photo?: Photo & { position?: string; credit?: { label: string; href: string } };
   pages: Partial<Record<VilleService, VillePage>>;
 };
 
@@ -117,6 +123,14 @@ const allVilles: Ville[] = [
     slug: "anduze",
     name: "Anduze",
     department: "Gard (30)",
+    // The user's own picture (photo-anduzea.webp from their Downloads, 2026-12-12), copied as it is: a wide
+    // strip already. It replaced a Wikimedia Commons photo, so no `credit` here.
+    photo: {
+      src: "/images/villes/anduze-vue-panoramique.webp",
+      alt: "Vue d'Anduze et du Gardon, entre les collines à l'entrée des Cévennes",
+      width: 1086,
+      height: 282,
+    },
     realisations: ["installation-8-cameras-surveillance-villa-anduze"],
     pages: {
       alarme: {
@@ -257,6 +271,16 @@ const allVilles: Ville[] = [
     slug: "mauguio",
     name: "Mauguio",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Mauguio arenes.JPG », by Fagairolles 34, CC BY-SA 4.0 (attribution required, hence `credit`).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/mauguio-toits-arenes.webp",
+      alt: "Les toits et les arènes de Mauguio, vus depuis la motte",
+      width: 1280,
+      height: 853,
+      position: "50% 45%",
+      credit: { label: "Photo : Fagairolles 34, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Mauguio_arenes.JPG" },
+    },
     realisations: ["installation-camera-alarme-maison-mauguio"],
     // Vidéosurveillance only for Mauguio (user, 2026-11-30).
     pages: {
@@ -328,6 +352,16 @@ const allVilles: Ville[] = [
     slug: "saint-gely-du-fesc",
     name: "Saint-Gély-du-Fesc",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Stgelyduf.JPG », by Adrien007, CC BY-SA 3.0 (attribution required, hence `credit`).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/saint-gely-du-fesc-village.webp",
+      alt: "Le village de Saint-Gély-du-Fesc au pied de ses collines boisées",
+      width: 1280,
+      height: 960,
+      position: "50% 62%",
+      credit: { label: "Photo : Adrien007, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Stgelyduf.JPG" },
+    },
     realisations: ["installation-alarme-maison-saint-gely-du-fesc"],
     // Alarme only for Saint-Gély-du-Fesc (user, 2026-12-08).
     pages: {
@@ -405,6 +439,16 @@ const allVilles: Ville[] = [
     slug: "palavas-les-flots",
     name: "Palavas-les-Flots",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Palavas-les-flots en 2016.jpg », by Jean-Paul Corlin, CC BY-SA 4.0 (attribution required, hence `credit`).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/palavas-les-flots-canal-bateaux.webp",
+      alt: "Le canal et les bateaux de pêche à Palavas-les-Flots",
+      width: 1280,
+      height: 960,
+      position: "50% 45%",
+      credit: { label: "Photo : Jean-Paul Corlin, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Palavas-les-flots_en_2016.jpg" },
+    },
     realisations: ["camera-axis-ecran-entree-commerce-palavas-les-flots"],
     // Vidéosurveillance only for Palavas-les-Flots (user, 2026-12-11).
     pages: {
@@ -487,6 +531,16 @@ const allVilles: Ville[] = [
     slug: "lunel",
     name: "Lunel",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Lovely tower of the ancient church of Lunel - panoramio.jpg », by Henk Monster, CC BY 3.0 (attribution required, hence `credit`).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/lunel-eglise-facade-clocher.webp",
+      alt: "Façade et clocher de l'église de Lunel",
+      width: 1280,
+      height: 850,
+      position: "50% 28%",
+      credit: { label: "Photo : Henk Monster, CC BY 3.0", href: "https://commons.wikimedia.org/wiki/File:Lovely_tower_of_the_ancient_church_of_Lunel_-_panoramio.jpg" },
+    },
     realisations: ["6-cameras-surveillance-4mp-entreprise-lunel"],
     // Vidéosurveillance only for Lunel (user, 2026-12-11: « Installation vidéosurveillance Lunel »).
     pages: {
@@ -568,6 +622,15 @@ const allVilles: Ville[] = [
     slug: "saint-mathieu-de-treviers",
     name: "Saint-Mathieu-de-Tréviers",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Saint Mathieu de Tréviers depuis le chemin du château de Montferrand 2020 02.jpg », by Stclementader, CC0 (no attribution required).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/saint-mathieu-de-treviers-village.webp",
+      alt: "Le village de Saint-Mathieu-de-Tréviers vu depuis le chemin du château de Montferrand",
+      width: 1280,
+      height: 491,
+      position: "50% 45%",
+    },
     realisations: ["alarme-ajax-cameras-4k-maison-saint-mathieu-de-treviers"],
     // Two pages for Saint-Mathieu-de-Tréviers (user, 2026-12-11): alarme and vidéosurveillance.
     // Both speak to homes AND businesses (user, same day), though the job there was in a house.
@@ -708,6 +771,16 @@ const allVilles: Ville[] = [
     slug: "montpellier",
     name: "Montpellier",
     department: "Hérault (34)",
+    // Wikimedia Commons, « Montpellier- Place de la Comédie - 52262234358.jpg », by Jorge Franganillo, CC BY 2.0 (attribution required, hence `credit`).
+    // Resized to 1280 px; fetched 2026-12-12 because the user asked for the photo card on every town.
+    photo: {
+      src: "/images/villes/montpellier-place-de-la-comedie.webp",
+      alt: "La place de la Comédie à Montpellier",
+      width: 1280,
+      height: 768,
+      position: "50% 55%",
+      credit: { label: "Photo : Jorge Franganillo, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Montpellier-_Place_de_la_Com%C3%A9die_-_52262234358.jpg" },
+    },
     // The jobs done in Montpellier itself (shown on the Zones d'intervention hub). The Ajax page below lists
     // its own jobs in `projects`: none of the Ajax alarms was installed in Montpellier itself.
     realisations: ["installation-videosurveillance-primeur-montpellier", "installation-videosurveillance-residence-montpellier"],

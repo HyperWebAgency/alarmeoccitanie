@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { DarkLogoOverlay } from "@/components/layout/DarkLogoOverlay";
 import { PinIcon } from "@/components/home/Realisations";
@@ -9,6 +10,7 @@ import { site } from "@/lib/site";
 import { villeHref, villes, zonesHref, type VilleService } from "@/lib/villes";
 
 // Hub of the city pages: one panel per city, linking its pages (anchor = the page's H1) and its réalisations.
+// Two card designs: the photo card for a town that has a `photo` in villes.ts (Anduze first), the plain one otherwise.
 // Kept out of Google while every city page is still under construction.
 const hasLivePage = villes.some((v) => Object.values(v.pages).some((p) => !p.inProgress));
 
@@ -56,14 +58,10 @@ export default function ZonesInterventionPage() {
         <div className="grid gap-6 min-[800px]:grid-cols-2">
           {villes.map((ville) => {
             const projects = publishedRealisations.filter((r) => ville.realisations.includes(r.slug));
-            return (
-              <section key={ville.slug} id={ville.slug} className="rounded-[1.125rem] bg-[#f8f9fa] p-6 min-[769px]:p-8">
-                <h2 className={h2}>{ville.name}</h2>
-                <p className="mt-2 flex items-center gap-2 pl-[1.1rem] text-[0.9rem] font-semibold text-gold-dark">
-                  <PinIcon />
-                  {ville.department}
-                </p>
 
+            // The town's pages, then its jobs: the same two lists in both card designs.
+            const lists = (
+              <>
                 <p className={`${label} mt-6`}>Nos services</p>
                 <ul className="mt-3 flex flex-col gap-2.5">
                   {(Object.keys(ville.pages) as VilleService[]).map((service) => (
@@ -97,6 +95,52 @@ export default function ZonesInterventionPage() {
                     </ul>
                   </>
                 )}
+              </>
+            );
+
+            // Photo design (user, 2026-12-12), for a town that has a `photo`: the picture takes the top 30 % of
+            // the card (3fr / 7fr rows), the town's name sits on it at the top left, with no gold line; the
+            // département, « Nos services » and « Nos réalisations » fill the 70 % below.
+            if (ville.photo) {
+              return (
+                <section key={ville.slug} id={ville.slug} className="grid grid-rows-[3fr_7fr] overflow-hidden rounded-[1.125rem] bg-[#f8f9fa]">
+                  <div className="relative min-h-[7.5rem]">
+                    <Image
+                      src={ville.photo.src}
+                      alt={ville.photo.alt}
+                      fill
+                      sizes="(min-width: 1537px) 33vw, (min-width: 800px) 510px, 100vw"
+                      className="object-cover"
+                      style={ville.photo.position ? { objectPosition: ville.photo.position } : undefined}
+                    />
+                    {/* Darkens the top of the photo so the white name stays readable. */}
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-transparent" />
+                    <h2 className="absolute top-4 left-6 text-[1.35rem] leading-[1.3] font-bold text-white min-[769px]:top-5 min-[769px]:left-8">
+                      {ville.name}
+                    </h2>
+                    {/* No photographer credit on the photo: the user had the « Photo : … » tags removed
+                        (2026-12-13). The credit data stays in villes.ts (`photo.credit`), not rendered here. */}
+                  </div>
+
+                  <div className="p-6 min-[769px]:p-8">
+                    <p className="flex items-center gap-2 text-[0.9rem] font-semibold text-gold-dark">
+                      <PinIcon />
+                      {ville.department}
+                    </p>
+                    {lists}
+                  </div>
+                </section>
+              );
+            }
+
+            return (
+              <section key={ville.slug} id={ville.slug} className="rounded-[1.125rem] bg-[#f8f9fa] p-6 min-[769px]:p-8">
+                <h2 className={h2}>{ville.name}</h2>
+                <p className="mt-2 flex items-center gap-2 pl-[1.1rem] text-[0.9rem] font-semibold text-gold-dark">
+                  <PinIcon />
+                  {ville.department}
+                </p>
+                {lists}
               </section>
             );
           })}
