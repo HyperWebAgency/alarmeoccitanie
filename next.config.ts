@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   // Home networks are usually 192.168.x.x, some others 10.x.x.x.
   allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "10.*.*.*"],
 
+  // Serve pictures as they are in public/, without Vercel's resizing. The free plan allows
+  // 5,000 resizes a month for all our sites together; past that, pictures fail with a 402 error.
+  // So every new picture must already be light: WebP, about 200 KB at most.
+  images: { unoptimized: true },
+
   // Security headers on every response. None of them changes what crawlers see.
   // - Anti-clickjacking: no other website may show our pages inside an iframe.
   //   frame-ancestors is the modern rule; X-Frame-Options covers older browsers.
